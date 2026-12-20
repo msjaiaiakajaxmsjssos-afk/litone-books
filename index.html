@@ -1,0 +1,2636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LITONE Books — Curated Independent Bookstore (with Your Reader AI &amp; Book Maker)</title>
+  <meta name="description" content="Explore curated Fiction, Sci-Fi, Non-Fiction, Self-Help, and Thrillers. Fast UPI checkout, Your Reader AI, AI Book Maker, and AI-verified PDF publishing for writers." />
+  <meta name="theme-color" content="#151c26" />
+  <meta property="og:title" content="LITONE Books — Curated Independent Bookstore" />
+  <meta property="og:description" content="Fast UPI checkout, Your Reader AI, and AI-verified PDF publishing for writers." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LITONE Books" />
+  <meta name="twitter:description" content="Curated Independent Bookstore • Made by Krishlay, Ashutosh, Ayush, and Vidit." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif']
+          },
+          colors: {
+            cream: '#fbf7f0',
+            creamDark: '#f8f4ed',
+            line: '#e6dfd5',
+            navy: '#151c26',
+            navySoft: '#19212c',
+            gold: '#e9c46a',
+            goldDeep: '#d4a644',
+            ink: '#17202b',
+            muted: '#626c79',
+            verified: '#10b981',
+            verifiedDark: '#059669'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      overflow-x: hidden;
+      background-color: #fbf7f0;
+      color: #17202b;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .nav-pill-active {
+      background-color: #e9c46a;
+      color: #151c26;
+      font-weight: 700;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-cream text-ink antialiased">
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[120] flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+  <!-- ==================== LOGIN OVERLAY SCREEN ==================== -->
+  <div id="login-screen" class="fixed inset-0 z-50 bg-navy flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-line p-6 sm:p-8 my-auto">
+      <!-- Brand Header -->
+      <div class="flex flex-col items-center text-center mb-6">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold to-goldDeep flex items-center justify-center shadow-md mb-3.5">
+          <svg class="w-7 h-7 text-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+        </div>
+        <h1 class="font-serif-display text-3xl font-bold text-ink tracking-tight">LITONE Books</h1>
+        <p class="text-sm text-muted mt-1">Select your role and sign in to continue</p>
+      </div>
+
+      <!-- Selectable Role Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+        <button
+          type="button"
+          id="role-card-writer"
+          onclick="window.litoneSelectRole('writer')"
+          class="text-left p-4 rounded-2xl border-2 border-goldDeep bg-cream/60 ring-2 ring-gold/40 transition-all focus:outline-none"
+        >
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-base" aria-hidden="true">✍️</span>
+            <span id="role-check-writer" class="w-5 h-5 rounded-full bg-goldDeep text-white text-xs flex items-center justify-center font-bold">✓</span>
+          </div>
+          <div class="font-bold text-sm text-ink">Writer</div>
+          <p class="text-xs text-muted mt-0.5 leading-snug">Author / Seller — Publish PDF books with AI Safety Check</p>
+        </button>
+
+        <button
+          type="button"
+          id="role-card-buyer"
+          onclick="window.litoneSelectRole('buyer')"
+          class="text-left p-4 rounded-2xl border-2 border-line bg-white hover:border-gold/70 transition-all focus:outline-none"
+        >
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-base" aria-hidden="true">🛍️</span>
+            <span id="role-check-buyer" class="w-5 h-5 rounded-full bg-slate-200 text-transparent text-xs flex items-center justify-center font-bold">✓</span>
+          </div>
+          <div class="font-bold text-sm text-ink">Buyer</div>
+          <p class="text-xs text-muted mt-0.5 leading-snug">Reader — Browse books, write reviews &amp; pay via UPI</p>
+        </button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="space-y-4" novalidate>
+        <div>
+          <label for="login-name" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Full Name *</label>
+          <input
+            id="login-name"
+            type="text"
+            placeholder="e.g., Riya Kapoor"
+            autocomplete="name"
+            class="w-full px-4 py-2.5 rounded-xl bg-cream/40 border border-line text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-goldDeep"
+          />
+          <p id="login-name-error" class="hidden text-xs font-semibold text-rose-600 mt-1"></p>
+        </div>
+
+        <div>
+          <label for="login-email" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Email ID *</label>
+          <input
+            id="login-email"
+            type="email"
+            placeholder="e.g., writer@litonebooks.in"
+            autocomplete="email"
+            class="w-full px-4 py-2.5 rounded-xl bg-cream/40 border border-line text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-goldDeep"
+          />
+          <p id="login-email-error" class="hidden text-xs font-semibold text-rose-600 mt-1"></p>
+          <p class="text-[11px] text-muted mt-1.5">Your cart is automatically saved to this Email ID and restored anytime you log back in.</p>
+        </div>
+
+        <p id="login-inline-error" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2"></p>
+
+        <button
+          id="login-continue-btn"
+          type="button"
+          onclick="window.litoneHandleLogin(event)"
+          class="w-full py-3 rounded-xl bg-navy hover:bg-navySoft active:scale-[0.99] text-gold font-bold text-sm tracking-wide shadow-md transition-all touch-manipulation"
+        >
+          Continue to LITONE Books
+        </button>
+      </form>
+
+      <!-- One-Click Demo Login -->
+      <div class="mt-6 pt-5 border-t border-line">
+        <p class="text-[11px] font-bold uppercase tracking-widest text-muted text-center mb-3">One-Click Demo Login</p>
+        <div class="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            onclick="window.litoneDemoLogin('writer')"
+            class="py-2.5 px-3 rounded-xl bg-cream hover:bg-[#f2e8d5] border border-gold/60 text-ink text-xs font-bold transition-colors touch-manipulation"
+          >
+            ✍️ Demo Writer
+          </button>
+          <button
+            type="button"
+            onclick="window.litoneDemoLogin('buyer')"
+            class="py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-bold transition-colors touch-manipulation"
+          >
+            🛍️ Demo Buyer
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY DARK HEADER & NAV ==================== -->
+  <header class="sticky top-0 z-30 bg-navy text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <button type="button" onclick="navigateTo('books')" class="flex items-center gap-2.5 shrink-0 focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold to-goldDeep flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5 text-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+        </div>
+        <div class="leading-none text-left">
+          <div class="font-serif-display font-bold text-base sm:text-lg tracking-wide text-white">LITONE</div>
+          <div class="text-[10px] font-semibold tracking-[0.2em] text-gold/90 uppercase mt-0.5">Books</div>
+        </div>
+      </button>
+
+      <!-- Always-Visible Navigation Tabs (Your Reader AI immediately to the LEFT of Publish) -->
+      <nav class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar py-1">
+        <button id="tab-books" type="button" onclick="navigateTo('books')" class="nav-tab px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors nav-pill-active">
+          Books
+        </button>
+        <button id="tab-reviews" type="button" onclick="navigateTo('reviews')" class="nav-tab px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-200 hover:bg-white/10 transition-colors">
+          Reviews
+        </button>
+        <button id="tab-readerai" type="button" onclick="navigateTo('readerai')" class="nav-tab px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-200 hover:bg-white/10 transition-colors">
+          Your Reader AI
+        </button>
+        <button id="tab-publish" type="button" onclick="navigateTo('publish')" class="nav-tab px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-200 hover:bg-white/10 transition-colors">
+          Publish
+        </button>
+        <button id="tab-bookmaker" type="button" onclick="navigateTo('bookmaker')" class="nav-tab px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-200 hover:bg-white/10 transition-colors">
+          ✨ Book Maker
+        </button>
+        <button id="tab-cart" type="button" onclick="navigateTo('cart')" class="nav-tab px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-200 hover:bg-white/10 transition-colors flex items-center gap-1.5">
+          <span>Cart</span>
+          <span id="nav-cart-count" class="px-1.5 py-0.5 text-[11px] leading-none rounded-full bg-gold text-navy font-extrabold">0</span>
+        </button>
+        <button id="tab-tables" type="button" onclick="navigateTo('tables')" class="nav-tab px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-200 hover:bg-white/10 transition-colors">
+          Data Tables
+        </button>
+        <button type="button" onclick="logoutUser()" class="ml-1 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white whitespace-nowrap transition-colors">
+          Switch
+        </button>
+      </nav>
+    </div>
+
+    <!-- Slim Secondary User Info Bar -->
+    <div class="bg-navySoft border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-1.5 flex items-center justify-between gap-2 text-xs">
+        <span id="user-status-bar" class="text-gold font-medium truncate">✍️ Guest</span>
+        <span class="hidden sm:inline text-slate-400">UPI: <span class="font-mono text-slate-200">9798242112@fam</span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: BOOKS CATALOG ==================== -->
+    <section id="view-books" class="space-y-6">
+      <!-- Dark Navy Hero Card -->
+      <div class="bg-navy text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-white/5">
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-[0.14em] bg-gold/15 text-gold border border-gold/30 mb-4">
+          Curated Independent Bookstore
+        </span>
+        <h2 class="font-serif-display text-3xl sm:text-5xl font-bold leading-tight text-white max-w-2xl">
+          Discover stories that stay with you.
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 mt-3 max-w-2xl leading-relaxed">
+          Explore curated Fiction, Sci-Fi, Non-Fiction, Self-Help, and Thrillers. Fast UPI checkout and AI-verified PDF publishing for writers.
+        </p>
+
+        <!-- Hero Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2.5 mt-6">
+          <button type="button" onclick="exportDatabaseJson()" class="px-4 py-2 rounded-xl border border-gold/60 text-gold hover:bg-gold/10 text-xs sm:text-sm font-semibold transition-colors">
+            Export JSON
+          </button>
+          <button type="button" onclick="copyShareLink()" class="px-4 py-2 rounded-xl bg-cream hover:bg-[#f1e9da] text-ink text-xs sm:text-sm font-semibold transition-colors">
+            Share / Copy Link
+          </button>
+          <button type="button" onclick="resetSampleData()" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-semibold transition-colors">
+            Reset Sample Data
+          </button>
+        </div>
+
+        <!-- Genre Filter Pills -->
+        <div id="genre-pills" class="flex flex-wrap items-center gap-2 mt-6"></div>
+
+        <!-- Search Bar & Count -->
+        <div class="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="relative flex-1 max-w-md">
+            <input
+              id="book-search"
+              type="text"
+              oninput="renderBooks()"
+              placeholder="Search by title or author..."
+              class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-gold"
+            />
+          </div>
+          <p id="books-count-label" class="text-xs font-semibold text-slate-300">Showing 8 of 8 books</p>
+        </div>
+      </div>
+
+      <!-- Books Grid -->
+      <div id="books-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"></div>
+    </section>
+
+    <!-- ==================== VIEW 2: READER REVIEWS ==================== -->
+    <section id="view-reviews" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-ink">Reader Reviews</h2>
+          <p class="text-sm text-muted mt-1">Read honest community reviews or submit your own to update a book's rating.</p>
+        </div>
+        <div class="flex flex-wrap items-end gap-3">
+          <div>
+            <label for="review-filter-book" class="block text-[10px] font-bold uppercase tracking-wider text-muted mb-1">Filter by Book</label>
+            <select id="review-filter-book" onchange="renderReviews()" class="px-3.5 py-2.5 rounded-xl bg-white border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-goldDeep">
+              <option value="all">All Books</option>
+            </select>
+          </div>
+          <button type="button" onclick="navigateTo('publish')" class="px-4 py-2.5 rounded-xl bg-navy hover:bg-navySoft text-gold text-sm font-bold shadow-sm transition-colors">
+            + Publish Book
+          </button>
+        </div>
+      </div>
+
+      <!-- Write a Review Card -->
+      <div class="bg-white border border-line rounded-3xl p-5 sm:p-7 shadow-sm">
+        <h3 class="font-serif-display text-xl sm:text-2xl font-bold text-ink mb-4">Write a Review</h3>
+        <form id="review-form" onsubmit="handleReviewSubmit(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="review-book-select" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Select Book *</label>
+              <select id="review-book-select" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream/40 border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-goldDeep"></select>
+            </div>
+            <div>
+              <label for="review-email" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Your Email ID *</label>
+              <input id="review-email" type="email" required placeholder="reader@litonebooks.in" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/40 border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-goldDeep" />
+            </div>
+          </div>
+
+          <div>
+            <label for="review-rating" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Rating *</label>
+            <select id="review-rating" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/40 border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-goldDeep">
+              <option value="5">★★★★★ (5/5) — Masterpiece</option>
+              <option value="4">★★★★☆ (4/5) — Great Read</option>
+              <option value="3">★★★☆☆ (3/5) — Good</option>
+              <option value="2">★★☆☆☆ (2/5) — Fair</option>
+              <option value="1">★☆☆☆☆ (1/5) — Needs Work</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="review-comment" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Comment *</label>
+            <textarea id="review-comment" rows="3" required placeholder="Share what you liked about this book..." class="w-full px-3.5 py-2.5 rounded-xl bg-cream/40 border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-goldDeep"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-navy hover:bg-navySoft text-gold font-bold text-sm shadow-sm transition-colors">
+            Submit Review
+          </button>
+        </form>
+      </div>
+
+      <!-- Submitted Reviews List -->
+      <div id="reviews-list" class="space-y-3.5"></div>
+    </section>
+
+    <!-- ==================== VIEW 2.5: YOUR READER AI ==================== -->
+    <section id="view-readerai" class="hidden space-y-5">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-goldDeep mb-1">Gemini AI Reading Companion</p>
+        <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-ink">Your Reader AI</h2>
+        <p class="text-sm text-muted mt-1">An AI reading companion to summarize books, explain chapters, analyze themes and characters, and answer your questions.</p>
+      </div>
+
+      <div class="bg-white border border-line rounded-3xl overflow-hidden shadow-sm max-w-4xl">
+        <!-- Context Selector Bar -->
+        <div class="p-5 sm:p-6 bg-cream/60 border-b border-line space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="readerai-book-select" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Pick a Book from LITONE Catalog</label>
+              <select id="readerai-book-select" onchange="handleReaderAiBookSelect()" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-goldDeep"></select>
+            </div>
+            <div>
+              <label for="readerai-file-input" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Or Upload a .TXT / .PDF Excerpt</label>
+              <label for="readerai-file-input" class="flex items-center justify-between gap-2 w-full px-3.5 py-2.5 rounded-xl bg-white border border-dashed border-goldDeep/70 hover:bg-cream cursor-pointer text-xs sm:text-sm text-ink transition-colors">
+                <span id="readerai-file-label" class="truncate text-muted">Choose .txt or .pdf file...</span>
+                <span class="px-2.5 py-1 rounded-lg bg-navy text-gold text-[11px] font-bold shrink-0">Browse</span>
+                <input id="readerai-file-input" type="file" accept=".txt,.pdf,text/plain,application/pdf" class="sr-only" onchange="handleReaderAiFileUpload(this)" />
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label for="readerai-excerpt" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Active Book Context / Pasted Excerpt (Optional)</label>
+            <textarea id="readerai-excerpt" rows="2" placeholder="Selected book summary loads here automatically, or paste any chapter/excerpt you want to analyze..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-goldDeep"></textarea>
+          </div>
+
+          <!-- Quick Action Prompt Buttons -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-muted mr-1">Quick Prompts:</span>
+            <button type="button" onclick="sendReaderAiQuickPrompt('Summarize Book')" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-gold/20 border border-goldDeep/50 text-ink text-xs font-bold transition-colors">
+              Summarize Book
+            </button>
+            <button type="button" onclick="sendReaderAiQuickPrompt('Analyze Themes')" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-gold/20 border border-goldDeep/50 text-ink text-xs font-bold transition-colors">
+              Analyze Themes
+            </button>
+            <button type="button" onclick="sendReaderAiQuickPrompt('Key Characters')" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-gold/20 border border-goldDeep/50 text-ink text-xs font-bold transition-colors">
+              Key Characters
+            </button>
+            <button type="button" onclick="sendReaderAiQuickPrompt('Generate Quiz')" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-gold/20 border border-goldDeep/50 text-ink text-xs font-bold transition-colors">
+              Generate Quiz
+            </button>
+            <button type="button" onclick="clearReaderAiChat()" class="ml-auto px-3 py-1.5 rounded-full text-rose-600 hover:bg-rose-50 text-xs font-bold transition-colors">
+              Clear Chat
+            </button>
+          </div>
+        </div>
+
+        <!-- Chat Message History -->
+        <div id="readerai-messages" class="p-5 sm:p-6 space-y-3.5 max-h-[420px] min-h-[260px] overflow-y-auto bg-white">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-xl bg-navy text-gold flex items-center justify-center text-xs shrink-0 font-bold">AI</div>
+            <div class="bg-cream border border-line rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-ink leading-relaxed max-w-[85%]">
+              Welcome to <strong>Your Reader AI</strong>! Pick any book from your LITONE catalog above, upload or paste an excerpt, and ask me to summarize, explain chapters, analyze themes, or quiz you.
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat Input Bar -->
+        <form id="readerai-chat-form" onsubmit="handleReaderAiChatSubmit(event)" class="p-4 bg-cream/60 border-t border-line flex items-center gap-2.5">
+          <input
+            id="readerai-input"
+            type="text"
+            placeholder="Ask a question about the book, a chapter, or a theme..."
+            class="flex-1 px-4 py-2.5 rounded-xl bg-white border border-line text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-goldDeep"
+          />
+          <button
+            id="readerai-send-btn"
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-navy hover:bg-navySoft text-gold text-sm font-bold shadow-sm transition-colors shrink-0"
+          >
+            Send
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: PUBLISH A BOOK ==================== -->
+    <section id="view-publish" class="hidden space-y-5">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-goldDeep mb-1">Writer Publishing Studio</p>
+        <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-ink">Publish a Book</h2>
+        <p class="text-sm text-muted mt-1">Upload your PDF manuscript. Every book automatically passes our 3-step <strong>AI Content Safety Check</strong> before going live.</p>
+      </div>
+
+      <div id="publish-buyer-notice" class="hidden bg-amber-50 border border-goldDeep/50 rounded-2xl p-4 text-sm text-amber-950 flex flex-wrap items-center justify-between gap-3">
+        <span>Signed in as a <strong>Buyer</strong>. Switch to a <strong>Writer</strong> account to publish new books.</span>
+        <button type="button" onclick="window.litoneDemoLogin('writer')" class="px-3.5 py-1.5 rounded-xl bg-navy text-gold text-xs font-bold">
+          Switch to Demo Writer
+        </button>
+      </div>
+
+      <div class="bg-white border border-line rounded-3xl p-5 sm:p-7 shadow-sm max-w-3xl">
+        <form id="publish-form" onsubmit="handlePublishSubmit(event)" class="space-y-4">
+          <div>
+            <label for="pub-title" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Book Name *</label>
+            <input id="pub-title" type="text" required placeholder="e.g., Echoes of Dawn" class="w-full px-4 py-2.5 rounded-xl bg-cream/40 border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-goldDeep" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="pub-price" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Price (₹) *</label>
+              <input id="pub-price" type="number" min="1" required placeholder="399" class="w-full px-4 py-2.5 rounded-xl bg-cream/40 border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-goldDeep" />
+            </div>
+            <div>
+              <label for="pub-genre" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Genre *</label>
+              <select id="pub-genre" class="w-full px-4 py-2.5 rounded-xl bg-cream/40 border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-goldDeep">
+                <option value="Fiction">Fiction</option>
+                <option value="Non-Fiction">Non-Fiction</option>
+                <option value="Sci-Fi">Sci-Fi</option>
+                <option value="Mystery">Mystery</option>
+                <option value="Romance">Romance</option>
+                <option value="Self-Help">Self-Help</option>
+                <option value="Fantasy">Fantasy</option>
+                <option value="Thriller">Thriller</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="pub-writer-name" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Writer Name *</label>
+              <input id="pub-writer-name" type="text" required placeholder="Full name" class="w-full px-4 py-2.5 rounded-xl bg-cream/40 border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-goldDeep" />
+            </div>
+            <div>
+              <label for="pub-writer-email" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Writer Email ID *</label>
+              <input id="pub-writer-email" type="email" required placeholder="writer@litonebooks.in" class="w-full px-4 py-2.5 rounded-xl bg-cream/40 border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-goldDeep" />
+            </div>
+          </div>
+
+          <div>
+            <label for="pub-writer-address" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Writer Address *</label>
+            <textarea id="pub-writer-address" rows="2" required placeholder="Full postal address (Street, City, State, PIN)" class="w-full px-4 py-2.5 rounded-xl bg-cream/40 border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-goldDeep"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Book PDF Upload *</label>
+            <label for="pub-pdf" class="flex flex-col items-center justify-center w-full py-7 px-4 rounded-2xl border-2 border-dashed border-goldDeep/60 bg-cream/60 hover:bg-cream cursor-pointer transition-colors text-center">
+              <svg class="w-8 h-8 text-goldDeep mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <span id="pub-pdf-label" class="text-sm font-bold text-ink">Tap to choose PDF file (.pdf)</span>
+              <span class="text-xs text-muted mt-1">Scanned automatically for safety before publishing</span>
+              <input id="pub-pdf" type="file" accept=".pdf,application/pdf" class="sr-only" onchange="handlePdfSelected(this)" />
+            </label>
+          </div>
+
+          <div>
+            <label for="pub-desc" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Description (Optional)</label>
+            <textarea id="pub-desc" rows="3" placeholder="Short summary or blurb for readers..." class="w-full px-4 py-2.5 rounded-xl bg-cream/40 border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-goldDeep"></textarea>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <button type="submit" class="flex-1 py-3 px-5 rounded-xl bg-navy hover:bg-navySoft text-gold font-bold text-sm shadow-sm transition-colors">
+              Publish Book (Run AI Check)
+            </button>
+            <button type="button" onclick="navigateTo('books')" class="px-6 py-3 rounded-xl bg-cream hover:bg-[#efe6d5] border border-line text-ink font-bold text-sm transition-colors">
+              View Books
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3.5: ✨ BOOK MAKER (BookGenius-AI Inspired) ==================== -->
+    <section id="view-bookmaker" class="hidden space-y-5">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-goldDeep mb-1">AI Manuscript Studio • Inspired by BookGenius-AI</p>
+        <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-ink">✨ Book Maker</h2>
+        <p class="text-sm text-muted mt-1">Generate a structured book outline, tagline, blurb, suggested price, and chapter-by-chapter manuscript—then send it straight to <strong>Publish</strong>.</p>
+      </div>
+
+      <!-- Subtle Helper Box -->
+      <div class="bg-creamDark border border-goldDeep/40 rounded-2xl p-4 text-xs sm:text-sm text-ink/90 flex items-start gap-3">
+        <span class="text-base leading-none mt-0.5" aria-hidden="true">ℹ️</span>
+        <p class="leading-relaxed">
+          <strong>Client-Side Single-File Mode:</strong> Generation runs directly inside this browser app with no separate Python server required. You can optionally enter a live API endpoint URL below if you are running <code class="px-1.5 py-0.5 rounded bg-white border border-line font-mono text-xs">BookGenius-AI/backend/main.py</code> locally or on a server.
+        </p>
+      </div>
+
+      <div class="bg-white border border-line rounded-3xl p-5 sm:p-7 shadow-sm max-w-3xl">
+        <form id="bookmaker-form" onsubmit="handleBookMakerGenerate(event)" class="space-y-4">
+          <div>
+            <label for="bm-title" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Book Title / Topic *</label>
+            <input id="bm-title" type="text" required placeholder="e.g., The Forgotten Lighthouse of Malabar" class="w-full px-4 py-2.5 rounded-xl bg-cream/40 border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-goldDeep" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="bm-genre" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Genre *</label>
+              <select id="bm-genre" class="w-full px-4 py-2.5 rounded-xl bg-cream/40 border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-goldDeep">
+                <option value="Fiction">Fiction</option>
+                <option value="Non-Fiction">Non-Fiction</option>
+                <option value="Sci-Fi">Sci-Fi</option>
+                <option value="Mystery">Mystery</option>
+                <option value="Romance">Romance</option>
+                <option value="Self-Help">Self-Help</option>
+                <option value="Fantasy">Fantasy</option>
+                <option value="Thriller">Thriller</option>
+              </select>
+            </div>
+            <div>
+              <label for="bm-audience" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Target Audience / Tone *</label>
+              <input id="bm-audience" type="text" required placeholder="e.g., Young adults, suspenseful &amp; atmospheric" class="w-full px-4 py-2.5 rounded-xl bg-cream/40 border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-goldDeep" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="bm-language" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Language *</label>
+              <select id="bm-language" class="w-full px-4 py-2.5 rounded-xl bg-cream/40 border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-goldDeep">
+                <option value="English">English</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Hinglish">Hinglish</option>
+              </select>
+            </div>
+            <div>
+              <label for="bm-chapters" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Number of Chapters *</label>
+              <input id="bm-chapters" type="number" min="1" max="12" value="5" required class="w-full px-4 py-2.5 rounded-xl bg-cream/40 border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-goldDeep" />
+            </div>
+          </div>
+
+          <div>
+            <label for="bm-instructions" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Custom Instructions (Optional)</label>
+            <textarea id="bm-instructions" rows="2" placeholder="e.g., Include a plot twist in Chapter 4, focus on coastal Indian culture..." class="w-full px-4 py-2.5 rounded-xl bg-cream/40 border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-goldDeep"></textarea>
+          </div>
+
+          <div>
+            <label for="bm-api-url" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Optional Backend API Endpoint URL (BookGenius-AI/backend/main.py)</label>
+            <input id="bm-api-url" type="url" placeholder="e.g., http://localhost:8000/generate (leave blank for built-in AI demo)" class="w-full px-4 py-2.5 rounded-xl bg-cream/40 border border-line text-sm font-mono text-ink placeholder:font-sans focus:outline-none focus:ring-2 focus:ring-goldDeep" />
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <button id="bm-generate-btn" type="submit" class="flex-1 py-3 px-5 rounded-xl bg-navy hover:bg-navySoft text-gold font-bold text-sm shadow-sm transition-colors">
+              ✨ Generate Book with AI
+            </button>
+            <button type="button" onclick="navigateTo('publish')" class="px-6 py-3 rounded-xl bg-cream hover:bg-[#efe6d5] border border-line text-ink font-bold text-sm transition-colors">
+              Go to Publish
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Step-by-Step AI Generation Progress -->
+      <div id="bm-progress-card" class="hidden bg-white border border-line rounded-3xl p-5 sm:p-6 shadow-sm max-w-3xl space-y-2.5">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <h3 class="font-serif-display text-lg font-bold text-ink">AI Generation Progress</h3>
+          <span id="bm-progress-pct" class="text-xs font-extrabold text-goldDeep">0%</span>
+        </div>
+        <div id="bm-step-1" class="p-3 rounded-xl bg-cream border border-line text-xs sm:text-sm font-semibold text-muted">1. Analyzing topic, genre, tone &amp; custom instructions...</div>
+        <div id="bm-step-2" class="p-3 rounded-xl bg-cream border border-line text-xs sm:text-sm font-semibold text-muted">2. Crafting tagline, blurb, suggested price &amp; outline...</div>
+        <div id="bm-step-3" class="p-3 rounded-xl bg-cream border border-line text-xs sm:text-sm font-semibold text-muted">3. Writing chapter-by-chapter manuscript content...</div>
+      </div>
+
+      <!-- Generated Output Card -->
+      <div id="bm-output-card" class="hidden bg-white border border-line rounded-3xl overflow-hidden shadow-sm max-w-3xl">
+        <div class="bg-navy text-white p-5 sm:p-6">
+          <span class="inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-gold/15 text-gold border border-gold/30 mb-2">Generated Manuscript</span>
+          <h3 id="bm-out-title" class="font-serif-display text-2xl sm:text-3xl font-bold text-white"></h3>
+          <p id="bm-out-tagline" class="text-sm text-gold mt-1 italic"></p>
+          <div class="flex flex-wrap items-center gap-2 mt-3 text-xs">
+            <span id="bm-out-genre" class="px-2.5 py-0.5 rounded-full bg-white/15 text-white font-semibold"></span>
+            <span id="bm-out-lang" class="px-2.5 py-0.5 rounded-full bg-white/15 text-white font-semibold"></span>
+            <span id="bm-out-price" class="px-2.5 py-0.5 rounded-full bg-verified text-white font-bold"></span>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-5">
+          <div>
+            <h4 class="text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Blurb / Description</h4>
+            <p id="bm-out-blurb" class="text-sm text-ink leading-relaxed bg-cream/60 border border-line rounded-2xl p-4"></p>
+          </div>
+
+          <div>
+            <h4 class="text-[11px] font-bold uppercase tracking-wider text-muted mb-2">Book Outline</h4>
+            <ul id="bm-out-outline" class="space-y-1.5 text-sm text-ink bg-cream/40 border border-line rounded-2xl p-4 list-disc list-inside"></ul>
+          </div>
+
+          <div>
+            <h4 class="text-[11px] font-bold uppercase tracking-wider text-muted mb-2">Chapter-by-Chapter Content</h4>
+            <div id="bm-out-chapters" class="space-y-3"></div>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5 pt-3 border-t border-line">
+            <button type="button" onclick="sendBookMakerToPublish()" class="flex-1 min-w-[160px] py-3 px-4 rounded-xl bg-navy hover:bg-navySoft text-gold text-xs sm:text-sm font-bold shadow-sm transition-colors">
+              🚀 Send to Publish
+            </button>
+            <button type="button" onclick="copyBookMakerManuscript()" class="py-3 px-4 rounded-xl bg-cream hover:bg-[#efe6d5] border border-line text-ink text-xs sm:text-sm font-bold transition-colors">
+              Copy Manuscript
+            </button>
+            <button type="button" onclick="downloadBookMakerTxt()" class="py-3 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs sm:text-sm font-bold transition-colors">
+              Download .TXT
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== BOOKVISION AI: VISUAL COVER & PAGE GENERATOR ==================== -->
+      <div class="pt-4 max-w-4xl space-y-5">
+        <div class="border-t border-line pt-6">
+          <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-goldDeep mb-1">BookVision AI • Visual Cover &amp; Page Studio</p>
+          <h3 class="font-serif-display text-2xl sm:text-3xl font-bold text-ink">🎨 Book Cover, First Page &amp; Last Page Generator</h3>
+          <p class="text-sm text-muted mt-1">Create 3 high-resolution, print-ready PNG images right in your browser from your book title — synced automatically with Book Maker above.</p>
+        </div>
+
+        <div class="bg-creamDark border border-goldDeep/40 rounded-2xl p-4 text-xs sm:text-sm text-ink/90 flex items-start gap-3">
+          <span class="text-base leading-none mt-0.5" aria-hidden="true">🖼️</span>
+          <p class="leading-relaxed">
+            <strong>100% Standalone Canvas Engine:</strong> Generates crisp 600×900 PNGs locally with zero external dependencies. Optionally enter your <code class="px-1.5 py-0.5 rounded bg-white border border-line font-mono text-xs">BookVision-AI-Website/server.js</code> endpoint URL below if hosted.
+          </p>
+        </div>
+
+        <div class="bg-white border border-line rounded-3xl p-5 sm:p-7 shadow-sm max-w-3xl">
+          <form id="bookvision-form" onsubmit="handleBookVisionGenerate(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="bv-title" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Book Title *</label>
+                <input id="bv-title" type="text" required placeholder="Auto-synced with Book Maker..." class="w-full px-4 py-2.5 rounded-xl bg-cream/40 border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-goldDeep" />
+              </div>
+              <div>
+                <label for="bv-author" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Author Name *</label>
+                <input id="bv-author" type="text" required placeholder="e.g., Riya Kapoor" class="w-full px-4 py-2.5 rounded-xl bg-cream/40 border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-goldDeep" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="bv-genre" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Genre *</label>
+                <select id="bv-genre" class="w-full px-4 py-2.5 rounded-xl bg-cream/40 border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-goldDeep">
+                  <option value="Fiction">Fiction</option>
+                  <option value="Non-Fiction">Non-Fiction</option>
+                  <option value="Sci-Fi">Sci-Fi</option>
+                  <option value="Mystery">Mystery</option>
+                  <option value="Romance">Romance</option>
+                  <option value="Self-Help">Self-Help</option>
+                  <option value="Fantasy">Fantasy</option>
+                  <option value="Thriller">Thriller</option>
+                </select>
+              </div>
+              <div>
+                <label for="bv-theme" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Visual Theme / Style</label>
+                <select id="bv-theme" class="w-full px-4 py-2.5 rounded-xl bg-cream/40 border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-goldDeep">
+                  <option value="classic-dark-gold">Classic Dark Gold</option>
+                  <option value="minimal-cream">Minimal Cream</option>
+                  <option value="sci-fi-neon">Sci-Fi Neon</option>
+                  <option value="romance-sunset">Romance Sunset</option>
+                  <option value="mystery-noir">Mystery Noir</option>
+                  <option value="fantasy-emerald">Fantasy Emerald</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="bv-api-url" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Optional Backend API Endpoint URL (BookVision-AI-Website/server.js)</label>
+              <input id="bv-api-url" type="url" placeholder="e.g., http://localhost:3000/api/generate (leave blank for built-in Canvas engine)" class="w-full px-4 py-2.5 rounded-xl bg-cream/40 border border-line text-sm font-mono text-ink placeholder:font-sans focus:outline-none focus:ring-2 focus:ring-goldDeep" />
+            </div>
+
+            <button type="submit" class="w-full py-3 px-5 rounded-xl bg-navy hover:bg-navySoft text-gold font-bold text-sm shadow-sm transition-colors">
+              🎨 Generate Cover, First &amp; Last Page
+            </button>
+          </form>
+        </div>
+
+        <!-- 3-Card Preview Grid -->
+        <div id="bv-output-wrap" class="hidden space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Cover Card -->
+            <div class="bg-white border border-line rounded-3xl overflow-hidden shadow-sm flex flex-col">
+              <div class="bg-navy text-white px-4 py-2.5 flex items-center justify-between">
+                <span class="text-xs font-bold text-gold">1. Book Cover Picture</span>
+                <span class="text-[10px] font-mono text-slate-300">600×900</span>
+              </div>
+              <div class="p-3 bg-cream/50 flex-1 flex items-center justify-center">
+                <canvas id="bv-canvas-cover" width="600" height="900" class="w-full h-auto rounded-xl shadow-md border border-line"></canvas>
+              </div>
+              <div class="p-3 border-t border-line">
+                <button type="button" onclick="downloadBookVisionCanvas('cover')" class="w-full py-2 rounded-xl bg-navy hover:bg-navySoft text-gold text-xs font-bold transition-colors">
+                  Download PNG
+                </button>
+              </div>
+            </div>
+
+            <!-- First Page Card -->
+            <div class="bg-white border border-line rounded-3xl overflow-hidden shadow-sm flex flex-col">
+              <div class="bg-navy text-white px-4 py-2.5 flex items-center justify-between">
+                <span class="text-xs font-bold text-gold">2. First Page Picture</span>
+                <span class="text-[10px] font-mono text-slate-300">600×900</span>
+              </div>
+              <div class="p-3 bg-cream/50 flex-1 flex items-center justify-center">
+                <canvas id="bv-canvas-first" width="600" height="900" class="w-full h-auto rounded-xl shadow-md border border-line"></canvas>
+              </div>
+              <div class="p-3 border-t border-line">
+                <button type="button" onclick="downloadBookVisionCanvas('first')" class="w-full py-2 rounded-xl bg-navy hover:bg-navySoft text-gold text-xs font-bold transition-colors">
+                  Download PNG
+                </button>
+              </div>
+            </div>
+
+            <!-- Last Page Card -->
+            <div class="bg-white border border-line rounded-3xl overflow-hidden shadow-sm flex flex-col">
+              <div class="bg-navy text-white px-4 py-2.5 flex items-center justify-between">
+                <span class="text-xs font-bold text-gold">3. Last Page Picture</span>
+                <span class="text-[10px] font-mono text-slate-300">600×900</span>
+              </div>
+              <div class="p-3 bg-cream/50 flex-1 flex items-center justify-center">
+                <canvas id="bv-canvas-last" width="600" height="900" class="w-full h-auto rounded-xl shadow-md border border-line"></canvas>
+              </div>
+              <div class="p-3 border-t border-line">
+                <button type="button" onclick="downloadBookVisionCanvas('last')" class="w-full py-2 rounded-xl bg-navy hover:bg-navySoft text-gold text-xs font-bold transition-colors">
+                  Download PNG
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <button type="button" onclick="downloadAllBookVisionImages()" class="flex-1 min-w-[200px] py-3 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
+              ⬇️ Download All 3 Images
+            </button>
+            <button type="button" onclick="useBookVisionCoverInPublish()" class="flex-1 min-w-[200px] py-3 px-5 rounded-xl bg-cream hover:bg-[#efe6d5] border border-goldDeep/60 text-ink text-xs sm:text-sm font-bold transition-colors">
+              🚀 Use Cover in Publish
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: CART & UPI CHECKOUT ==================== -->
+    <section id="view-cart" class="hidden space-y-6">
+      <div>
+        <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-ink">Shopping Cart &amp; UPI Checkout</h2>
+        <p class="text-sm text-muted mt-1">Review your selected books and complete payment using our UPI QR code or UPI ID.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Column: Cart + Payment Verification -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Your Cart Card -->
+          <div class="bg-white border border-line rounded-3xl p-5 sm:p-6 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <h3 class="font-serif-display text-xl font-bold text-ink">Your Cart</h3>
+              <button type="button" onclick="clearCart()" class="text-xs font-bold text-rose-600 hover:underline">
+                Clear Cart
+              </button>
+            </div>
+            <div id="cart-items-list" class="space-y-3"></div>
+            <div class="mt-5 pt-4 border-t border-line space-y-2 text-sm">
+              <div class="flex items-center justify-between text-muted">
+                <span>Subtotal</span>
+                <span id="cart-subtotal" class="font-semibold text-ink">₹0</span>
+              </div>
+              <div class="flex items-center justify-between text-muted">
+                <span>Delivery / Digital Access</span>
+                <span class="font-semibold text-verifiedDark">Free</span>
+              </div>
+              <div class="flex items-center justify-between text-base sm:text-lg font-extrabold text-ink pt-2 border-t border-line/70">
+                <span>Total Payable</span>
+                <span id="cart-total">₹0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Verification Card -->
+          <div class="bg-white border border-line rounded-3xl p-5 sm:p-6 shadow-sm">
+            <h3 class="font-serif-display text-xl font-bold text-ink mb-4">Payment Verification</h3>
+            <form id="checkout-form" onsubmit="handlePlaceOrder(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="pay-name" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Full Name *</label>
+                  <input id="pay-name" type="text" required placeholder="Your full name" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/40 border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-goldDeep" />
+                </div>
+                <div>
+                  <label for="pay-email" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Email ID *</label>
+                  <input id="pay-email" type="email" required placeholder="buyer@litonebooks.in" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/40 border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-goldDeep" />
+                </div>
+              </div>
+              <div>
+                <label for="pay-utr" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">12-Digit UPI Transaction / UTR Number *</label>
+                <input id="pay-utr" type="text" inputmode="numeric" maxlength="12" placeholder="e.g., 412398765432" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/40 border border-line text-sm font-mono text-ink focus:outline-none focus:ring-2 focus:ring-goldDeep" />
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-navy hover:bg-navySoft text-gold font-bold text-sm shadow-sm transition-colors">
+                Place Order
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right Column: Dark Navy UPI QR Card -->
+        <div class="lg:col-span-5 bg-navy text-white rounded-3xl p-6 sm:p-7 shadow-xl text-center space-y-4">
+          <span class="inline-flex px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-gold/15 text-gold border border-gold/30">
+            Scan &amp; Pay via UPI
+          </span>
+          <div>
+            <h3 class="font-serif-display text-2xl font-bold text-white">LITONE Books</h3>
+            <p class="text-xs text-slate-300 mt-1">Accepts GPay, PhonePe, Paytm, FamPay &amp; all UPI apps</p>
+          </div>
+
+          <div class="inline-flex flex-col items-center bg-white rounded-2xl p-3.5 border-2 border-gold/60 shadow-inner max-w-[230px] mx-auto">
+            <img
+              id="upi-qr-img"
+              src="2795.jpg"
+              alt="FamApp UPI QR Code for 9798242112@fam"
+              onerror="handleQrImgError(this)"
+              class="w-48 h-48 object-contain rounded-xl bg-[#f7d996]"
+            />
+            <div id="upi-qr-fallback" class="hidden w-48 h-48 rounded-xl bg-cream border border-dashed border-goldDeep/60 flex flex-col items-center justify-center p-3 text-center">
+              <span class="text-xs font-bold text-ink">QR Image Not Found</span>
+              <span class="text-[11px] text-muted mt-1 leading-snug">Place <strong class="font-mono">2795.jpg</strong> beside this HTML file or tap Change QR below.</span>
+            </div>
+            <div class="mt-2.5 flex items-center justify-center gap-2 w-full">
+              <span class="text-[11px] font-bold text-ink font-mono">9798242112@fam</span>
+              <label for="upi-qr-upload" class="cursor-pointer text-[10px] font-bold text-goldDeep hover:text-navy underline underline-offset-2 whitespace-nowrap">
+                Change QR
+              </label>
+              <input id="upi-qr-upload" type="file" accept="image/*" class="sr-only" onchange="handleCustomQrUpload(this)" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 bg-white/10 border border-white/15 rounded-xl p-2 pl-3.5">
+            <span class="font-mono text-xs sm:text-sm font-bold text-gold truncate">9798242112@fam</span>
+            <button type="button" onclick="copyUpiId()" class="px-3.5 py-1.5 rounded-lg bg-gold hover:bg-goldDeep text-navy text-xs font-extrabold transition-colors shrink-0">
+              Copy
+            </button>
+          </div>
+
+          <p class="text-xs text-slate-300 leading-relaxed">
+            After paying in your UPI app, enter the 12-digit UTR number on the left and click <strong class="text-white">Place Order</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: DATA TABLES ==================== -->
+    <section id="view-tables" class="hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-ink">Data Tables</h2>
+          <p class="text-sm text-muted mt-1">Separate relational tables for Users, Books, Orders, and Reviews.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="exportDatabaseJson()" class="px-4 py-2 rounded-xl bg-navy hover:bg-navySoft text-gold text-xs font-bold transition-colors">
+            Export JSON
+          </button>
+          <button type="button" onclick="resetSampleData()" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition-colors">
+            Reset Sample Data
+          </button>
+        </div>
+      </div>
+
+      <!-- Table Selector Pills -->
+      <div class="flex flex-wrap gap-2">
+        <button id="db-tab-users" type="button" onclick="switchDbTab('users')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy text-gold transition-colors">Users</button>
+        <button id="db-tab-books" type="button" onclick="switchDbTab('books')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-line text-ink transition-colors">Books</button>
+        <button id="db-tab-orders" type="button" onclick="switchDbTab('orders')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-line text-ink transition-colors">Orders</button>
+        <button id="db-tab-reviews" type="button" onclick="switchDbTab('reviews')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-line text-ink transition-colors">Reviews</button>
+      </div>
+
+      <!-- Relational Table Card -->
+      <div class="bg-white border border-line rounded-3xl overflow-hidden shadow-sm">
+        <div class="bg-navy text-white px-5 py-3.5 flex items-center justify-between gap-2">
+          <h3 id="db-table-title" class="font-serif-display text-lg font-bold">Users Table</h3>
+          <span id="db-table-count" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-gold/15 text-gold border border-gold/30">0 rows</span>
+        </div>
+        <div id="db-table-container" class="overflow-x-auto"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== BOOK DETAILS MODAL ==================== -->
+  <div id="details-modal" class="hidden fixed inset-0 z-50 bg-navy/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border border-line rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl">
+      <div id="details-cover" class="p-6 text-white">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span id="details-genre" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/15"></span>
+          <button type="button" onclick="closeDetailsModal()" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">Close</button>
+        </div>
+        <h3 id="details-title" class="font-serif-display text-2xl font-bold"></h3>
+        <p id="details-author" class="text-sm text-white/80 mt-1"></p>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold">🛡️ AI Verified</span>
+          <span id="details-pdf-badge" class="hidden px-2.5 py-1 rounded-full bg-gold/40 text-navy font-bold">PDF</span>
+          <span id="details-checked" class="text-verifiedDark font-semibold ml-auto"></span>
+        </div>
+        <p id="details-desc" class="text-sm text-muted leading-relaxed"></p>
+        <div class="flex items-center justify-between pt-4 border-t border-line">
+          <span id="details-price" class="text-2xl font-extrabold text-ink"></span>
+          <button id="details-add-btn" type="button" class="px-5 py-2.5 rounded-xl bg-navy hover:bg-navySoft text-gold text-sm font-bold transition-colors">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3-STEP AI CONTENT SAFETY CHECK MODAL ==================== -->
+  <div id="ai-check-modal" class="hidden fixed inset-0 z-50 bg-navy/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border border-line rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div>
+        <h3 class="font-serif-display text-2xl font-bold text-ink">AI Content Safety Check</h3>
+        <p class="text-xs text-muted mt-0.5">Scanning your manuscript before publishing to LITONE Books.</p>
+      </div>
+      <div class="space-y-2.5 text-sm">
+        <div id="ai-step-1" class="p-3 rounded-xl bg-cream border border-line font-semibold text-muted">1. Metadata &amp; Title Screening...</div>
+        <div id="ai-step-2" class="p-3 rounded-xl bg-cream border border-line font-semibold text-muted">2. Manuscript / Description Safety Scan...</div>
+        <div id="ai-step-3" class="p-3 rounded-xl bg-cream border border-line font-semibold text-muted">3. Compliance Verification &amp; Badge Assignment...</div>
+      </div>
+      <div id="ai-modal-actions" class="hidden pt-2 flex gap-2.5">
+        <button type="button" onclick="closeAiModal()" class="flex-1 py-2.5 rounded-xl bg-navy text-gold text-xs font-bold">
+          Edit &amp; Fix Book
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-navy text-slate-300 border-t border-white/10 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm">
+      <p class="text-slate-300">© 2026 LITONE Books. All rights reserved. Made by <strong class="text-white">Krishlay, Ashutosh, Ayush, and Vidit.</strong></p>
+      <p class="text-slate-300 whitespace-nowrap">UPI ID: <span class="font-mono text-gold font-semibold">9798242112@fam</span></p>
+    </div>
+  </footer>
+
+  <script>
+    // ==================== CONSTANTS & SAFE STORAGE ====================
+    const DB_KEY = 'litone_books_db_v2';
+    const SESSION_KEY = 'litone_session_v2';
+    const CARTS_BY_EMAIL_KEY = 'litone_carts_by_email';
+    const UPI_ID = '9798242112@fam';
+    const GENRES = ['All', 'Fiction', 'Non-Fiction', 'Sci-Fi', 'Mystery', 'Romance', 'Self-Help', 'Fantasy', 'Thriller'];
+
+    const GENRE_GRADIENTS = {
+      'Fiction': 'from-[#1e1b4b] to-[#2e1065]',
+      'Sci-Fi': 'from-[#0f2933] to-[#083344]',
+      'Romance': 'from-[#2e102f] to-[#4a044e]',
+      'Non-Fiction': 'from-[#2b1f14] to-[#1c1917]',
+      'Fantasy': 'from-[#2e1065] to-[#1e1b4b]',
+      'Thriller': 'from-[#450a0a] to-[#1c0f13]',
+      'Self-Help': 'from-[#064e3b] to-[#0f2922]',
+      'Mystery': 'from-[#1e293b] to-[#0f172a]'
+    };
+
+    const _memStorage = {};
+    let selectedLoginRole = 'Writer';
+    let selectedGenre = 'All';
+    let currentDbTab = 'users';
+    let selectedPdfName = '';
+    let lastGeneratedBook = null;
+    let lastBookVisionData = null;
+    let readerAiUploadedText = '';
+
+    function safeGetStorage(key) {
+      try { return window.localStorage.getItem(key); }
+      catch (err) { return Object.prototype.hasOwnProperty.call(_memStorage, key) ? _memStorage[key] : null; }
+    }
+    function safeSetStorage(key, val) {
+      try { window.localStorage.setItem(key, String(val)); }
+      catch (err) { _memStorage[key] = String(val); }
+    }
+    function safeRemoveStorage(key) {
+      try { window.localStorage.removeItem(key); }
+      catch (err) { delete _memStorage[key]; }
+    }
+
+    function getSeedDatabase() {
+      return {
+        users: [
+          { id: 'USR-101', name: 'Riya Kapoor', email: 'writer@litonebooks.in', role: 'Writer', joined_at: '2026-01-10' },
+          { id: 'USR-102', name: 'Aarav Sharma', email: 'buyer@litonebooks.in', role: 'Buyer', joined_at: '2026-02-04' }
+        ],
+        books: [
+          {
+            id: 'BK-101',
+            title: 'Midnight Letters',
+            author: 'Riya Kapoor',
+            genre: 'Fiction',
+            price: 349,
+            rating: 4.8,
+            checked_at: '2026-02-15',
+            ai_status: 'AI Verified',
+            has_pdf: true,
+            description: 'A poignant novel about unspoken promises exchanged between two strangers across decades.'
+          },
+          {
+            id: 'BK-102',
+            title: 'Orbit Zero',
+            author: 'Kabir Mehta',
+            genre: 'Sci-Fi',
+            price: 499,
+            rating: 4.6,
+            checked_at: '2026-02-18',
+            ai_status: 'AI Verified',
+            has_pdf: false,
+            description: "When Earth goes silent, a lone orbital engineer decodes a signal from beneath Europa's ice."
+          },
+          {
+            id: 'BK-103',
+            title: 'Monsoon in Mussoorie',
+            author: 'Meera Joshi',
+            genre: 'Romance',
+            price: 279,
+            rating: 4.7,
+            checked_at: '2026-02-25',
+            ai_status: 'AI Verified',
+            has_pdf: false,
+            description: 'Two rival bookshop owners share shelter during the longest monsoon the hills have ever seen.'
+          },
+          {
+            id: 'BK-104',
+            title: 'Silicon & Saffron',
+            author: 'Dev Patel',
+            genre: 'Non-Fiction',
+            price: 549,
+            rating: 4.5,
+            checked_at: '2026-02-27',
+            ai_status: 'AI Verified',
+            has_pdf: false,
+            description: "An inside look at how India's next generation of founders blends culture with global tech."
+          },
+          {
+            id: 'BK-105',
+            title: 'The Glass Citadel',
+            author: 'Tara Sen',
+            genre: 'Fantasy',
+            price: 459,
+            rating: 4.8,
+            checked_at: '2026-03-01',
+            ai_status: 'AI Verified',
+            has_pdf: false,
+            description: 'In a city built above the clouds, one apprentice cartographer discovers the sky is shrinking.'
+          },
+          {
+            id: 'BK-106',
+            title: 'Red Signal',
+            author: 'Siddharth Roy',
+            genre: 'Thriller',
+            price: 329,
+            rating: 4.6,
+            checked_at: '2026-03-03',
+            ai_status: 'AI Verified',
+            has_pdf: false,
+            description: 'A night-shift cyber analyst receives an emergency alert timestamped twenty-four hours in the future.'
+          },
+          {
+            id: 'BK-107',
+            title: 'Quiet Mornings',
+            author: 'Ananya Verma',
+            genre: 'Self-Help',
+            price: 299,
+            rating: 4.7,
+            checked_at: '2026-03-05',
+            ai_status: 'AI Verified',
+            has_pdf: false,
+            description: 'Gentle daily rituals for reclaiming focus, calm, and creative energy before the world wakes up.'
+          },
+          {
+            id: 'BK-108',
+            title: "The Clockmaker's Clue",
+            author: 'Vikram Nair',
+            genre: 'Mystery',
+            price: 399,
+            rating: 4.6,
+            checked_at: '2026-03-07',
+            ai_status: 'AI Verified',
+            has_pdf: false,
+            description: 'An antique pocket watch left on a train seat unravels a forgotten heirloom mystery in Shimla.'
+          }
+        ],
+        orders: [],
+        reviews: [
+          {
+            id: 'REV-101',
+            book_id: 'BK-102',
+            email: 'rohan@litonebooks.in',
+            rating: 4,
+            date: '2026-03-08',
+            comment: 'Great hard sci-fi atmosphere and tense pacing.'
+          },
+          {
+            id: 'REV-102',
+            book_id: 'BK-101',
+            email: 'sneha@litonebooks.in',
+            rating: 5,
+            date: '2026-03-10',
+            comment: 'Deeply moving prose. Finished it in one rainy afternoon.'
+          }
+        ],
+        cart: []
+      };
+    }
+
+    function loadDatabase() {
+      try {
+        const raw = safeGetStorage(DB_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.books)) return parsed;
+        }
+      } catch (err) {}
+      return getSeedDatabase();
+    }
+
+    function loadSession() {
+      try {
+        const raw = safeGetStorage(SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    let db = loadDatabase();
+    let currentUser = loadSession();
+
+    function loadCartForEmail(email) {
+      if (!email) return [];
+      try {
+        const map = JSON.parse(safeGetStorage(CARTS_BY_EMAIL_KEY) || '{}');
+        const list = map[email.trim().toLowerCase()];
+        return Array.isArray(list) ? list : [];
+      } catch (err) { return []; }
+    }
+
+    function saveCartForEmail(email, items) {
+      if (!email) return;
+      try {
+        const map = JSON.parse(safeGetStorage(CARTS_BY_EMAIL_KEY) || '{}');
+        map[email.trim().toLowerCase()] = Array.isArray(items) ? items : [];
+        safeSetStorage(CARTS_BY_EMAIL_KEY, JSON.stringify(map));
+      } catch (err) {}
+    }
+
+    function saveDatabase() {
+      safeSetStorage(DB_KEY, JSON.stringify(db));
+      if (currentUser && currentUser.email) {
+        saveCartForEmail(currentUser.email, db.cart);
+      }
+      updateCartBadge();
+    }
+
+    function saveSession(user) {
+      currentUser = user;
+      if (user) safeSetStorage(SESSION_KEY, JSON.stringify(user));
+      else safeRemoveStorage(SESSION_KEY);
+    }
+
+    // ==================== TOAST & CLIPBOARD ====================
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      const tone = type === 'error'
+        ? 'bg-rose-600 text-white'
+        : type === 'info'
+          ? 'bg-navy text-gold border border-gold/40'
+          : 'bg-verifiedDark text-white';
+      el.className = `px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold shadow-xl ${tone}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 3200);
+    }
+
+    function copyText(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (err) {}
+      document.body.removeChild(ta);
+      showToast(successMsg || 'Copied to clipboard!', 'info');
+    }
+
+    function copyShareLink() {
+      copyText(window.location.href || 'https://litonebooks.in', 'Shareable link copied!');
+    }
+
+    function copyUpiId() {
+      copyText(UPI_ID, `Copied UPI ID: ${UPI_ID}`);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ==================== LOGIN HANDLERS ====================
+    function clearLoginErrors() {
+      ['login-name-error', 'login-email-error', 'login-inline-error'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.textContent = ''; el.classList.add('hidden'); }
+      });
+    }
+
+    function selectLoginRole(role) {
+      selectedLoginRole = String(role || '').toLowerCase() === 'buyer' ? 'Buyer' : 'Writer';
+      const wCard = document.getElementById('role-card-writer');
+      const bCard = document.getElementById('role-card-buyer');
+      const wCheck = document.getElementById('role-check-writer');
+      const bCheck = document.getElementById('role-check-buyer');
+      if (!wCard || !bCard) return;
+
+      if (selectedLoginRole === 'Writer') {
+        wCard.className = 'text-left p-4 rounded-2xl border-2 border-goldDeep bg-cream/60 ring-2 ring-gold/40 transition-all focus:outline-none';
+        wCheck.className = 'w-5 h-5 rounded-full bg-goldDeep text-white text-xs flex items-center justify-center font-bold';
+        bCard.className = 'text-left p-4 rounded-2xl border-2 border-line bg-white hover:border-gold/70 transition-all focus:outline-none';
+        bCheck.className = 'w-5 h-5 rounded-full bg-slate-200 text-transparent text-xs flex items-center justify-center font-bold';
+      } else {
+        bCard.className = 'text-left p-4 rounded-2xl border-2 border-goldDeep bg-cream/60 ring-2 ring-gold/40 transition-all focus:outline-none';
+        bCheck.className = 'w-5 h-5 rounded-full bg-goldDeep text-white text-xs flex items-center justify-center font-bold';
+        wCard.className = 'text-left p-4 rounded-2xl border-2 border-line bg-white hover:border-gold/70 transition-all focus:outline-none';
+        wCheck.className = 'w-5 h-5 rounded-full bg-slate-200 text-transparent text-xs flex items-center justify-center font-bold';
+      }
+    }
+
+    function completeLogin(name, email, role) {
+      const normalizedEmail = email.trim().toLowerCase();
+      const normalizedRole = String(role || '').toLowerCase() === 'buyer' ? 'Buyer' : 'Writer';
+
+      const loginScreen = document.getElementById('login-screen');
+      if (loginScreen) {
+        loginScreen.style.display = 'none';
+        loginScreen.classList.add('hidden');
+      }
+
+      try {
+        let user = db.users.find(u => u.email.toLowerCase() === normalizedEmail);
+        if (!user) {
+          user = {
+            id: 'USR-' + (100 + db.users.length + 1),
+            name: name.trim(),
+            email: normalizedEmail,
+            role: normalizedRole,
+            joined_at: new Date().toISOString().split('T')[0]
+          };
+          db.users.push(user);
+        } else {
+          user.name = name.trim() || user.name;
+          user.role = normalizedRole;
+        }
+
+        saveSession({ id: user.id, name: user.name, email: normalizedEmail, role: normalizedRole });
+        db.cart = loadCartForEmail(normalizedEmail);
+        saveDatabase();
+        updateAuthUI();
+        navigateTo('books');
+        showToast(`Welcome to LITONE Books, ${user.name}!`);
+      } catch (err) {
+        currentUser = { id: 'USR-LOCAL', name: name.trim(), email: normalizedEmail, role: normalizedRole };
+        updateAuthUI();
+        navigateTo('books');
+      }
+    }
+
+    function handleLoginSubmit(event) {
+      if (event && typeof event.preventDefault === 'function') event.preventDefault();
+      clearLoginErrors();
+
+      const nameEl = document.getElementById('login-name');
+      const emailEl = document.getElementById('login-email');
+      const name = (nameEl ? nameEl.value : '').trim();
+      const email = (emailEl ? emailEl.value : '').trim();
+
+      let valid = true;
+      if (!name) {
+        const err = document.getElementById('login-name-error');
+        if (err) { err.textContent = 'Please enter your Full Name.'; err.classList.remove('hidden'); }
+        valid = false;
+      }
+      if (!email || email.indexOf('@') === -1) {
+        const err = document.getElementById('login-email-error');
+        if (err) { err.textContent = 'Please enter a valid Email ID.'; err.classList.remove('hidden'); }
+        valid = false;
+      }
+      if (!valid) {
+        const inline = document.getElementById('login-inline-error');
+        if (inline) { inline.textContent = 'Please fill in both Full Name and a valid Email ID.'; inline.classList.remove('hidden'); }
+        return false;
+      }
+
+      completeLogin(name, email, selectedLoginRole);
+      return false;
+    }
+
+    function quickDemoLogin(role) {
+      clearLoginErrors();
+      if (String(role).toLowerCase() === 'buyer') {
+        selectLoginRole('Buyer');
+        completeLogin('Aarav Sharma', 'buyer@litonebooks.in', 'Buyer');
+      } else {
+        selectLoginRole('Writer');
+        completeLogin('Riya Kapoor', 'writer@litonebooks.in', 'Writer');
+      }
+    }
+
+    window.litoneSelectRole = selectLoginRole;
+    window.litoneHandleLogin = handleLoginSubmit;
+    window.litoneDemoLogin = quickDemoLogin;
+
+    function logoutUser() {
+      if (currentUser && currentUser.email) {
+        saveCartForEmail(currentUser.email, db.cart);
+      }
+      db.cart = [];
+      saveSession(null);
+      const loginScreen = document.getElementById('login-screen');
+      if (loginScreen) {
+        loginScreen.style.display = 'flex';
+        loginScreen.classList.remove('hidden');
+      }
+      updateCartBadge();
+      updateAuthUI();
+      showToast('Signed out. Your cart is saved to your email.', 'info');
+    }
+
+    function updateAuthUI() {
+      const loginScreen = document.getElementById('login-screen');
+      const bar = document.getElementById('user-status-bar');
+      const buyerNotice = document.getElementById('publish-buyer-notice');
+
+      if (!currentUser) {
+        if (bar) bar.textContent = '✍️ Guest';
+        if (loginScreen) { loginScreen.style.display = 'flex'; loginScreen.classList.remove('hidden'); }
+        return;
+      }
+
+      if (loginScreen) { loginScreen.style.display = 'none'; loginScreen.classList.add('hidden'); }
+      const icon = currentUser.role === 'Writer' ? '✍️' : '🛍️';
+      if (bar) bar.textContent = `${icon} ${currentUser.name} • ${currentUser.email} (${currentUser.role})`;
+      if (buyerNotice) buyerNotice.classList.toggle('hidden', currentUser.role === 'Writer');
+
+      const pubName = document.getElementById('pub-writer-name');
+      const pubEmail = document.getElementById('pub-writer-email');
+      const revEmail = document.getElementById('review-email');
+      const payName = document.getElementById('pay-name');
+      const payEmail = document.getElementById('pay-email');
+      if (pubName && !pubName.value) pubName.value = currentUser.name;
+      if (pubEmail && !pubEmail.value) pubEmail.value = currentUser.email;
+      if (revEmail && !revEmail.value) revEmail.value = currentUser.email;
+      if (payName && !payName.value) payName.value = currentUser.name;
+      if (payEmail && !payEmail.value) payEmail.value = currentUser.email;
+    }
+
+    // ==================== NAVIGATION ====================
+    function navigateTo(tab) {
+      ['books', 'reviews', 'readerai', 'publish', 'bookmaker', 'cart', 'tables'].forEach(v => {
+        const viewEl = document.getElementById('view-' + v);
+        const tabEl = document.getElementById('tab-' + v);
+        if (viewEl) viewEl.classList.toggle('hidden', v !== tab);
+        if (tabEl) {
+          tabEl.classList.toggle('nav-pill-active', v === tab);
+          tabEl.classList.toggle('text-slate-200', v !== tab);
+        }
+      });
+
+      if (tab === 'books') renderBooks();
+      if (tab === 'reviews') { populateReviewSelects(); renderReviews(); }
+      if (tab === 'readerai') populateReaderAiBooks();
+      if (tab === 'publish') updateAuthUI();
+      if (tab === 'cart') { renderCart(); renderQrCode(); }
+      if (tab === 'tables') renderDbTable();
+    }
+
+    // ==================== BOOKS VIEW ====================
+    function renderGenrePills() {
+      const wrap = document.getElementById('genre-pills');
+      if (!wrap) return;
+      wrap.innerHTML = GENRES.map(g => {
+        const active = g === selectedGenre;
+        const cls = active
+          ? 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-gold text-navy shadow-sm transition-colors'
+          : 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-ink hover:bg-cream transition-colors';
+        return `<button type="button" onclick="selectGenre('${g}')" class="${cls}">${g}</button>`;
+      }).join('');
+    }
+
+    function selectGenre(g) {
+      selectedGenre = g;
+      renderGenrePills();
+      renderBooks();
+    }
+
+    function renderBooks() {
+      const grid = document.getElementById('books-grid');
+      const countLabel = document.getElementById('books-count-label');
+      if (!grid) return;
+
+      const q = (document.getElementById('book-search')?.value || '').trim().toLowerCase();
+      const filtered = db.books.filter(b => {
+        const gOk = selectedGenre === 'All' || b.genre === selectedGenre;
+        const qOk = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q);
+        return gOk && qOk;
+      });
+
+      if (countLabel) countLabel.textContent = `Showing ${filtered.length} of ${db.books.length} books`;
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="col-span-full bg-white border border-line rounded-3xl p-10 text-center text-sm text-muted">No books match your search.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(b => {
+        const grad = GENRE_GRADIENTS[b.genre] || 'from-[#1e293b] to-[#0f172a]';
+        const pdfBadge = b.has_pdf ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-gold text-navy">PDF</span>' : '';
+        return `
+          <article class="bg-white border border-line rounded-3xl overflow-hidden shadow-sm flex flex-col">
+            <div class="bg-gradient-to-br ${grad} text-white p-5 sm:p-6 min-h-[158px] flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-white/15 text-[10px] font-bold uppercase tracking-wider">${escapeHtml(b.genre)}</span>
+                <span class="text-xs font-bold text-gold">★ ${Number(b.rating || 4.7).toFixed(1)}</span>
+              </div>
+              <div class="mt-5">
+                <div class="flex items-center gap-1.5 mb-2">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-verified text-white">🛡️ AI Verified</span>
+                  ${pdfBadge}
+                </div>
+                <h3 class="font-serif-display text-xl sm:text-2xl font-bold leading-snug text-white">${escapeHtml(b.title)}</h3>
+                <p class="text-xs text-white/80 mt-0.5">by ${escapeHtml(b.author)}</p>
+              </div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <p class="text-sm text-muted leading-relaxed">${escapeHtml(b.description)}</p>
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xl font-extrabold text-ink">₹${Number(b.price)}</span>
+                  <span class="text-xs font-semibold text-verifiedDark">Checked ${escapeHtml(b.checked_at)}</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button type="button" onclick="addToCart('${b.id}')" class="py-2.5 rounded-xl bg-navy hover:bg-navySoft text-gold text-xs sm:text-sm font-bold transition-colors">
+                    Add to Cart
+                  </button>
+                  <button type="button" onclick="openDetailsModal('${b.id}')" class="py-2.5 rounded-xl bg-cream hover:bg-[#efe6d5] border border-line text-ink text-xs sm:text-sm font-bold transition-colors">
+                    View Details
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openDetailsModal(bookId) {
+      const b = db.books.find(x => x.id === bookId);
+      if (!b) return;
+      const grad = GENRE_GRADIENTS[b.genre] || 'from-[#1e293b] to-[#0f172a]';
+      document.getElementById('details-cover').className = `p-6 text-white bg-gradient-to-br ${grad}`;
+      document.getElementById('details-genre').textContent = b.genre;
+      document.getElementById('details-title').textContent = b.title;
+      document.getElementById('details-author').textContent = `by ${b.author}`;
+      document.getElementById('details-desc').textContent = b.description;
+      document.getElementById('details-price').textContent = `₹${b.price}`;
+      document.getElementById('details-checked').textContent = `Checked ${b.checked_at}`;
+      document.getElementById('details-pdf-badge').classList.toggle('hidden', !b.has_pdf);
+      document.getElementById('details-add-btn').onclick = () => { addToCart(b.id); closeDetailsModal(); };
+      document.getElementById('details-modal').classList.remove('hidden');
+    }
+
+    function closeDetailsModal() {
+      document.getElementById('details-modal').classList.add('hidden');
+    }
+
+    // ==================== YOUR READER AI ====================
+    function populateReaderAiBooks() {
+      const sel = document.getElementById('readerai-book-select');
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = '<option value="">-- Choose a book from LITONE catalog --</option>' +
+        db.books.map(b => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.title)} — ${escapeHtml(b.author)}</option>`).join('');
+      if (prev && db.books.some(b => b.id === prev)) {
+        sel.value = prev;
+      } else if (db.books.length > 0 && !sel.value) {
+        sel.value = db.books[0].id;
+        handleReaderAiBookSelect();
+      }
+    }
+
+    function handleReaderAiBookSelect() {
+      const sel = document.getElementById('readerai-book-select');
+      const excerptEl = document.getElementById('readerai-excerpt');
+      if (!sel || !excerptEl) return;
+      const book = db.books.find(b => b.id === sel.value);
+      if (book) {
+        excerptEl.value = `Title: ${book.title}\nAuthor: ${book.author}\nGenre: ${book.genre}\nSummary: ${book.description}`;
+        readerAiUploadedText = '';
+      }
+    }
+
+    function handleReaderAiFileUpload(input) {
+      const file = input && input.files && input.files[0];
+      const label = document.getElementById('readerai-file-label');
+      const excerptEl = document.getElementById('readerai-excerpt');
+      if (!file) return;
+      if (label) label.textContent = `Loaded: ${file.name}`;
+
+      if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
+        readerAiUploadedText = `Uploaded PDF manuscript: ${file.name} (${Math.round(file.size / 1024)} KB).`;
+        if (excerptEl && !excerptEl.value.trim()) excerptEl.value = readerAiUploadedText;
+        showToast(`Attached PDF: ${file.name}`, 'info');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const text = String(ev.target && ev.target.result || '');
+        readerAiUploadedText = text.slice(0, 6000);
+        if (excerptEl) excerptEl.value = text.slice(0, 1500);
+        showToast(`Loaded excerpt from ${file.name}`, 'info');
+      };
+      reader.readAsText(file);
+    }
+
+    function appendReaderAiMessage(role, text) {
+      const box = document.getElementById('readerai-messages');
+      if (!box) return;
+      const wrapper = document.createElement('div');
+      if (role === 'user') {
+        wrapper.className = 'flex items-start justify-end';
+        wrapper.innerHTML = `<div class="bg-navy text-gold rounded-2xl rounded-tr-sm px-4 py-2.5 text-sm font-medium max-w-[85%] whitespace-pre-wrap">${escapeHtml(text)}</div>`;
+      } else {
+        wrapper.className = 'flex items-start gap-3';
+        wrapper.innerHTML = `
+          <div class="w-8 h-8 rounded-xl bg-navy text-gold flex items-center justify-center text-xs shrink-0 font-bold">AI</div>
+          <div class="bg-cream border border-line rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-ink leading-relaxed max-w-[85%] whitespace-pre-wrap">${escapeHtml(text)}</div>
+        `;
+      }
+      box.appendChild(wrapper);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function clearReaderAiChat() {
+      const box = document.getElementById('readerai-messages');
+      if (!box) return;
+      box.innerHTML = `
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-xl bg-navy text-gold flex items-center justify-center text-xs shrink-0 font-bold">AI</div>
+          <div class="bg-cream border border-line rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-ink leading-relaxed max-w-[85%]">
+            Chat cleared! Select a book or paste an excerpt above and ask me anything.
+          </div>
+        </div>
+      `;
+    }
+
+    function buildReaderAiFallback(question, book, contextText) {
+      const title = book ? `"${book.title}"` : 'your selected excerpt';
+      const author = book ? book.author : 'the author';
+      const genre = book ? book.genre : 'literature';
+      const q = question.toLowerCase();
+
+      if (q.includes('summarize')) {
+        return `Summary of ${title} by ${author} (${genre}):\n\n${book ? book.description : contextText.slice(0, 350)}\n\nTip: Connect online for deeper live Gemini API analysis across your full chapter text.`;
+      }
+      if (q.includes('theme')) {
+        return `Key Themes in ${title}:\n• Identity & personal transformation across changing circumstances\n• Tension between ambition, loyalty, and truth\n• Classic ${genre} atmosphere shaped by ${author}'s storytelling style.`;
+      }
+      if (q.includes('character')) {
+        return `Character Spotlight for ${title}:\n• Protagonist: Driven by the central conflict described in the blurb.\n• Supporting Cast: Mirrors the protagonist's choices and raises the emotional stakes.\n• Tip: Paste a specific chapter excerpt above to analyze individual characters line by line.`;
+      }
+      if (q.includes('quiz')) {
+        return `Quick Reading Quiz — ${title}:\n1. Who is the author of ${title}?\n   (Answer: ${author})\n2. Which genre best describes ${title}?\n   (Answer: ${genre})\n3. In your own words, what is the central hook introduced in the opening summary?`;
+      }
+      return `Based on ${title} by ${author}:\n${book ? book.description : contextText.slice(0, 320)}\n\n(Offline fallback response shown because the Gemini API endpoint is currently unreachable.)`;
+    }
+
+    async function callReaderAiGemini(question, contextText) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const payload = {
+        systemInstruction: {
+          parts: [{
+            text: `You are "Your Reader AI", the helpful reading companion inside LITONE Books. Answer concisely, clearly, and warmly using this book context:\n${contextText}`
+          }]
+        },
+        contents: [{ parts: [{ text: question }] }]
+      };
+      const response = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!response.ok) throw new Error('API request failed');
+      const data = await response.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) throw new Error('Empty response');
+      return text;
+    }
+
+    async function sendReaderAiQuery(question) {
+      const q = String(question || '').trim();
+      if (!q) return;
+
+      const sel = document.getElementById('readerai-book-select');
+      const excerptEl = document.getElementById('readerai-excerpt');
+      const sendBtn = document.getElementById('readerai-send-btn');
+      const box = document.getElementById('readerai-messages');
+
+      const book = sel ? db.books.find(b => b.id === sel.value) : null;
+      const contextText = [
+        excerptEl ? excerptEl.value.trim() : '',
+        readerAiUploadedText
+      ].filter(Boolean).join('\n\n') || (book ? `${book.title} by ${book.author} (${book.genre}): ${book.description}` : 'No specific book selected.');
+
+      appendReaderAiMessage('user', q);
+
+      const loadingId = 'readerai-loading-' + Date.now();
+      const loadingEl = document.createElement('div');
+      loadingEl.id = loadingId;
+      loadingEl.className = 'flex items-start gap-3';
+      loadingEl.innerHTML = `
+        <div class="w-8 h-8 rounded-xl bg-navy text-gold flex items-center justify-center text-xs shrink-0 font-bold">AI</div>
+        <div class="bg-cream border border-line rounded-2xl rounded-tl-sm px-4 py-2.5 text-xs font-semibold text-muted">Thinking...</div>
+      `;
+      if (box) { box.appendChild(loadingEl); box.scrollTop = box.scrollHeight; }
+      if (sendBtn) sendBtn.disabled = true;
+
+      let reply = '';
+      try {
+        reply = await callReaderAiGemini(q, contextText);
+      } catch (err) {
+        reply = buildReaderAiFallback(q, book, contextText);
+      } finally {
+        document.getElementById(loadingId)?.remove();
+        if (sendBtn) sendBtn.disabled = false;
+      }
+
+      appendReaderAiMessage('ai', reply);
+    }
+
+    function sendReaderAiQuickPrompt(label) {
+      const promptMap = {
+        'Summarize Book': 'Summarize this book clearly in a few concise points.',
+        'Analyze Themes': 'Analyze the main themes and ideas of this book.',
+        'Key Characters': 'Describe the key characters and their roles based on the book context.',
+        'Generate Quiz': 'Generate a short 3-question quiz with answers based on this book.'
+      };
+      sendReaderAiQuery(promptMap[label] || label);
+    }
+
+    function handleReaderAiChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('readerai-input');
+      if (!input) return;
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = '';
+      sendReaderAiQuery(q);
+    }
+
+    // ==================== REVIEWS VIEW ====================
+    function populateReviewSelects() {
+      const sel = document.getElementById('review-book-select');
+      const filter = document.getElementById('review-filter-book');
+      if (sel) sel.innerHTML = db.books.map(b => `<option value="${b.id}">${escapeHtml(b.title)}</option>`).join('');
+      if (filter) {
+        const current = filter.value || 'all';
+        filter.innerHTML = '<option value="all">All Books</option>' + db.books.map(b => `<option value="${b.id}">${escapeHtml(b.title)}</option>`).join('');
+        filter.value = current;
+      }
+    }
+
+    function handleReviewSubmit(e) {
+      e.preventDefault();
+      const bookId = document.getElementById('review-book-select').value;
+      const email = document.getElementById('review-email').value.trim();
+      const rating = Number(document.getElementById('review-rating').value || 5);
+      const comment = document.getElementById('review-comment').value.trim();
+      if (!email || !comment) return;
+
+      db.reviews.unshift({
+        id: 'REV-' + (101 + db.reviews.length),
+        book_id: bookId,
+        email,
+        rating,
+        date: new Date().toISOString().split('T')[0],
+        comment
+      });
+
+      const bookReviews = db.reviews.filter(r => r.book_id === bookId);
+      const book = db.books.find(b => b.id === bookId);
+      if (book && bookReviews.length > 0) {
+        book.rating = Number((bookReviews.reduce((s, r) => s + r.rating, 0) / bookReviews.length).toFixed(1));
+      }
+
+      saveDatabase();
+      document.getElementById('review-comment').value = '';
+      renderReviews();
+      showToast('Review submitted and rating updated!');
+    }
+
+    function renderReviews() {
+      const list = document.getElementById('reviews-list');
+      const filterVal = document.getElementById('review-filter-book')?.value || 'all';
+      if (!list) return;
+
+      const rows = filterVal === 'all' ? db.reviews : db.reviews.filter(r => r.book_id === filterVal);
+      if (rows.length === 0) {
+        list.innerHTML = '<div class="bg-white border border-line rounded-2xl p-6 text-center text-sm text-muted">No reviews found.</div>';
+        return;
+      }
+
+      list.innerHTML = rows.map(r => {
+        const b = db.books.find(x => x.id === r.book_id);
+        return `
+          <div class="bg-white border border-line rounded-2xl p-4 sm:p-5 shadow-sm">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div>
+                <div class="text-sm font-bold text-ink">${escapeHtml(r.email)}</div>
+                <div class="text-xs text-muted">Reviewed <strong class="text-goldDeep">${escapeHtml(b ? b.title : r.book_id)}</strong></div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-xs text-goldDeep font-bold">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
+                <div class="text-[11px] text-muted mt-0.5">${escapeHtml(r.date)}</div>
+              </div>
+            </div>
+            <p class="text-sm text-ink/90">${escapeHtml(r.comment)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== PUBLISH & 3-STEP AI SAFETY CHECK ====================
+    function handlePdfSelected(input) {
+      const file = input.files && input.files[0];
+      selectedPdfName = file ? file.name : '';
+      const label = document.getElementById('pub-pdf-label');
+      if (label) label.textContent = file ? `Selected: ${file.name}` : 'Tap to choose PDF file (.pdf)';
+    }
+
+    function handlePublishSubmit(e) {
+      e.preventDefault();
+      if (!currentUser || currentUser.role !== 'Writer') {
+        showToast('Please switch to a Writer account to publish.', 'error');
+        return;
+      }
+
+      const title = document.getElementById('pub-title').value.trim();
+      const price = Number(document.getElementById('pub-price').value || 0);
+      const genre = document.getElementById('pub-genre').value;
+      const author = document.getElementById('pub-writer-name').value.trim();
+      const desc = document.getElementById('pub-desc').value.trim() || `An independent ${genre} manuscript by ${author}.`;
+
+      if (!title || price < 1 || !author) {
+        showToast('Please complete all required fields.', 'error');
+        return;
+      }
+
+      runAiCheck({ title, price, genre, author, description: desc, has_pdf: Boolean(selectedPdfName) });
+    }
+
+    function runAiCheck(draft) {
+      const modal = document.getElementById('ai-check-modal');
+      const actions = document.getElementById('ai-modal-actions');
+      const s1 = document.getElementById('ai-step-1');
+      const s2 = document.getElementById('ai-step-2');
+      const s3 = document.getElementById('ai-step-3');
+
+      actions.classList.add('hidden');
+      [s1, s2, s3].forEach(s => { s.className = 'p-3 rounded-xl bg-cream border border-line font-semibold text-muted'; });
+      modal.classList.remove('hidden');
+
+      const combined = `${draft.title} ${draft.description}`.toLowerCase();
+      const flagged = ['nsfw', 'pirated', 'malware', 'scam', 'explicit'].some(w => combined.includes(w));
+
+      setTimeout(() => {
+        s1.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 font-semibold text-emerald-800';
+        s1.textContent = '1. Metadata & Title Screening — Passed';
+      }, 350);
+
+      setTimeout(() => {
+        s2.className = flagged
+          ? 'p-3 rounded-xl bg-rose-50 border border-rose-200 font-semibold text-rose-800'
+          : 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 font-semibold text-emerald-800';
+        s2.textContent = flagged
+          ? '2. Manuscript / Description Safety Scan — Flagged'
+          : '2. Manuscript / Description Safety Scan — Passed';
+      }, 750);
+
+      setTimeout(() => {
+        if (flagged) {
+          s3.className = 'p-3 rounded-xl bg-rose-50 border border-rose-200 font-semibold text-rose-800';
+          s3.textContent = '3. Compliance Verification — Blocked. Please edit & fix.';
+          actions.classList.remove('hidden');
+        } else {
+          s3.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 font-semibold text-emerald-800';
+          s3.textContent = '3. Compliance Verification — AI Verified!';
+          db.books.unshift({
+            id: 'BK-' + (101 + db.books.length),
+            title: draft.title,
+            author: draft.author,
+            genre: draft.genre,
+            price: draft.price,
+            rating: 5.0,
+            checked_at: new Date().toISOString().split('T')[0],
+            ai_status: 'AI Verified',
+            has_pdf: draft.has_pdf,
+            description: draft.description
+          });
+          saveDatabase();
+          document.getElementById('publish-form').reset();
+          selectedPdfName = '';
+          document.getElementById('pub-pdf-label').textContent = 'Tap to choose PDF file (.pdf)';
+          setTimeout(() => {
+            modal.classList.add('hidden');
+            navigateTo('books');
+            showToast(`"${draft.title}" published with AI Verified badge!`);
+          }, 550);
+        }
+      }, 1150);
+    }
+
+    function closeAiModal() {
+      document.getElementById('ai-check-modal').classList.add('hidden');
+    }
+
+    // ==================== ✨ BOOK MAKER (BookGenius-AI Inspired) ====================
+    function buildLocalManuscript({ title, genre, audience, language, chapterCount, instructions }) {
+      const priceByGenre = { 'Fiction': 349, 'Non-Fiction': 499, 'Sci-Fi': 449, 'Mystery': 399, 'Romance': 299, 'Self-Help': 279, 'Fantasy': 459, 'Thriller': 329 };
+      const suggestedPrice = priceByGenre[genre] || 349;
+      const customNote = instructions ? ` Special direction incorporated: ${instructions}.` : '';
+
+      const tagline = language === 'Hindi'
+        ? `${genre} की एक अनूठी यात्रा — ${title} के साथ।`
+        : language === 'Hinglish'
+          ? `Ek unforgettable ${genre} safar — ${title} ke saath.`
+          : `An unforgettable ${genre.toLowerCase()} journey crafted for ${audience.toLowerCase()}.`;
+
+      const blurb = language === 'Hindi'
+        ? `"${title}" एक रोचक ${genre} पुस्तक है, जो ${audience} के लिए लिखी गई है।${customNote}`
+        : language === 'Hinglish'
+          ? `"${title}" ek engaging ${genre} book hai jo khaas taur par ${audience} ke liye design ki gayi hai.${customNote}`
+          : `"${title}" is a compelling ${genre} book written for ${audience}. Across ${chapterCount} structured chapters, it blends vivid storytelling, clear pacing, and memorable moments.${customNote}`;
+
+      const chapterArc = [
+        'Opening Hook & Setting the Stage',
+        'Rising Curiosity & First Turning Point',
+        'Deepening the Core Conflict',
+        'Unexpected Revelation & Stakes',
+        'Escalation Toward the Climax',
+        'Breakthrough & Resolution',
+        'Aftermath & Lasting Lessons',
+        'Epilogue & Horizon Ahead',
+        'Bonus Reflections',
+        'Extended Epilogue',
+        'Author Notes',
+        'Closing Chapter'
+      ];
+
+      const outline = [];
+      const chapters = [];
+      for (let i = 1; i <= chapterCount; i++) {
+        const heading = chapterArc[i - 1] || `Chapter ${i} Development`;
+        outline.push(`Chapter ${i}: ${heading}`);
+        const content = language === 'Hindi'
+          ? `"${title}" के अध्याय ${i} में (${heading}) कहानी ${genre} शैली के अनुसार आगे बढ़ती है और ${audience} के लिए गहराई व रोचकता बनाए रखती है।${customNote}`
+          : language === 'Hinglish'
+            ? `"${title}" ke Chapter ${i} (${heading}) mein story ${genre} style mein aage badhti hai, jo ${audience} ko end tak hooked rakhti hai.${customNote}`
+            : `In Chapter ${i} of "${title}" — ${heading} — the narrative advances the core ${genre.toLowerCase()} premise with a tone tailored for ${audience}. Each scene moves toward a cohesive arc while maintaining strong reader momentum.${customNote}`;
+        chapters.push({ number: i, title: heading, content });
+      }
+
+      return { title, genre, audience, language, suggestedPrice, tagline, blurb, outline, chapters };
+    }
+
+    function renderBookMakerResult(book) {
+      lastGeneratedBook = book;
+      document.getElementById('bm-out-title').textContent = book.title;
+      document.getElementById('bm-out-tagline').textContent = book.tagline;
+      document.getElementById('bm-out-genre').textContent = book.genre;
+      document.getElementById('bm-out-lang').textContent = book.language;
+      document.getElementById('bm-out-price').textContent = `Suggested Price: ₹${book.suggestedPrice}`;
+      document.getElementById('bm-out-blurb').textContent = book.blurb;
+      document.getElementById('bm-out-outline').innerHTML = book.outline.map(o => `<li>${escapeHtml(o)}</li>`).join('');
+      document.getElementById('bm-out-chapters').innerHTML = book.chapters.map(ch => `
+        <div class="p-4 rounded-2xl bg-cream/60 border border-line">
+          <div class="font-bold text-sm text-ink mb-1">Chapter ${ch.number}: ${escapeHtml(ch.title)}</div>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">${escapeHtml(ch.content)}</p>
+        </div>
+      `).join('');
+      document.getElementById('bm-output-card').classList.remove('hidden');
+      document.getElementById('bm-output-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    async function handleBookMakerGenerate(e) {
+      e.preventDefault();
+      const title = document.getElementById('bm-title').value.trim();
+      const genre = document.getElementById('bm-genre').value;
+      const audience = document.getElementById('bm-audience').value.trim();
+      const language = document.getElementById('bm-language').value;
+      const chapterCount = Math.min(12, Math.max(1, Number(document.getElementById('bm-chapters').value || 5)));
+      const instructions = document.getElementById('bm-instructions').value.trim();
+      const apiUrl = (document.getElementById('bm-api-url').value || '').trim();
+
+      if (!title || !audience) {
+        showToast('Please enter Book Title / Topic and Target Audience.', 'error');
+        return;
+      }
+
+      const progressCard = document.getElementById('bm-progress-card');
+      const outputCard = document.getElementById('bm-output-card');
+      const pct = document.getElementById('bm-progress-pct');
+      const s1 = document.getElementById('bm-step-1');
+      const s2 = document.getElementById('bm-step-2');
+      const s3 = document.getElementById('bm-step-3');
+
+      outputCard.classList.add('hidden');
+      progressCard.classList.remove('hidden');
+      pct.textContent = '10%';
+      [s1, s2, s3].forEach(s => { s.className = 'p-3 rounded-xl bg-cream border border-line text-xs sm:text-sm font-semibold text-muted'; });
+
+      setTimeout(() => {
+        pct.textContent = '40%';
+        s1.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-semibold text-emerald-800';
+        s1.textContent = '1. Analyzed topic, genre, tone & custom instructions ✓';
+      }, 250);
+
+      setTimeout(() => {
+        pct.textContent = '75%';
+        s2.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-semibold text-emerald-800';
+        s2.textContent = '2. Crafted tagline, blurb, suggested price & outline ✓';
+      }, 600);
+
+      let result = null;
+      if (apiUrl) {
+        try {
+          const resp = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ title, genre, audience, language, chapters: chapterCount, instructions })
+          });
+          if (resp.ok) {
+            const data = await resp.json();
+            if (data && data.title && Array.isArray(data.chapters)) result = data;
+          }
+        } catch (err) {
+          showToast('Backend unreachable — using built-in AI generator.', 'info');
+        }
+      }
+
+      setTimeout(() => {
+        pct.textContent = '100%';
+        s3.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-semibold text-emerald-800';
+        s3.textContent = '3. Generated chapter-by-chapter manuscript ✓';
+        const finalBook = result || buildLocalManuscript({ title, genre, audience, language, chapterCount, instructions });
+        renderBookMakerResult(finalBook);
+        showToast('Book manuscript generated! Ready to Send to Publish.');
+      }, 950);
+    }
+
+    function sendBookMakerToPublish() {
+      if (!lastGeneratedBook) return;
+      document.getElementById('pub-title').value = lastGeneratedBook.title;
+      document.getElementById('pub-genre').value = lastGeneratedBook.genre;
+      document.getElementById('pub-price').value = lastGeneratedBook.suggestedPrice;
+      document.getElementById('pub-desc').value = `${lastGeneratedBook.tagline}\n\n${lastGeneratedBook.blurb}`;
+      navigateTo('publish');
+      showToast('Auto-filled Publish form from Book Maker!');
+    }
+
+    function formatManuscriptText(book) {
+      return [
+        `${book.title}`,
+        `${book.tagline}`,
+        `Genre: ${book.genre} | Language: ${book.language} | Suggested Price: ₹${book.suggestedPrice}`,
+        ``,
+        `BLURB`,
+        `${book.blurb}`,
+        ``,
+        `OUTLINE`,
+        ...book.outline.map(o => `- ${o}`),
+        ``,
+        `CHAPTERS`,
+        ...book.chapters.map(c => `\nChapter ${c.number}: ${c.title}\n${c.content}`)
+      ].join('\n');
+    }
+
+    function copyBookMakerManuscript() {
+      if (!lastGeneratedBook) return;
+      copyText(formatManuscriptText(lastGeneratedBook), 'Full manuscript copied to clipboard!');
+    }
+
+    function downloadBookMakerTxt() {
+      if (!lastGeneratedBook) return;
+      const text = formatManuscriptText(lastGeneratedBook);
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${lastGeneratedBook.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'litone-book'}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded manuscript as .TXT!', 'info');
+    }
+
+    // ==================== BOOKVISION AI: CANVAS COVER & PAGE GENERATOR ====================
+    const BV_THEMES = {
+      'classic-dark-gold': {
+        bgTop: '#151c26', bgBottom: '#0e131a',
+        accent: '#e9c46a', accentDeep: '#d4a644',
+        text: '#fffdf9', subText: '#cbd5e1',
+        pageBg: '#faf6ef', pageText: '#17202b', pageMuted: '#626c79'
+      },
+      'minimal-cream': {
+        bgTop: '#fffdf9', bgBottom: '#f2e8d5',
+        accent: '#151c26', accentDeep: '#d4a644',
+        text: '#151c26', subText: '#475569',
+        pageBg: '#fffdf9', pageText: '#17202b', pageMuted: '#64748b'
+      },
+      'sci-fi-neon': {
+        bgTop: '#061924', bgBottom: '#020b12',
+        accent: '#22d3ee', accentDeep: '#0891b2',
+        text: '#f0fdfa', subText: '#99f6e4',
+        pageBg: '#f8fafc', pageText: '#0f172a', pageMuted: '#475569'
+      },
+      'romance-sunset': {
+        bgTop: '#4a044e', bgBottom: '#881337',
+        accent: '#fde68a', accentDeep: '#f59e0b',
+        text: '#fff1f2', subText: '#fecdd3',
+        pageBg: '#fffaf5', pageText: '#2c1824', pageMuted: '#6b4c5a'
+      },
+      'mystery-noir': {
+        bgTop: '#0f172a', bgBottom: '#020617',
+        accent: '#e2e8f0', accentDeep: '#94a3b8',
+        text: '#f8fafc', subText: '#94a3b8',
+        pageBg: '#f8f9fa', pageText: '#111827', pageMuted: '#6b7280'
+      },
+      'fantasy-emerald': {
+        bgTop: '#064e3b', bgBottom: '#022c22',
+        accent: '#e9c46a', accentDeep: '#34d399',
+        text: '#ecfdf5', subText: '#a7f3d0',
+        pageBg: '#faf7f0', pageText: '#112a24', pageMuted: '#4d6b62'
+      }
+    };
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+      const words = String(text || '').split(/\s+/);
+      let line = '';
+      let lines = 0;
+      let currentY = y;
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line ? `${line} ${words[i]}` : words[i];
+        if (ctx.measureText(testLine).width > maxWidth && line) {
+          ctx.fillText(line, x, currentY);
+          line = words[i];
+          currentY += lineHeight;
+          lines++;
+          if (maxLines && lines >= maxLines - 1) break;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) {
+        ctx.fillText(line, x, currentY);
+        currentY += lineHeight;
+      }
+      return currentY;
+    }
+
+    function drawBookCoverCanvas(data) {
+      const canvas = document.getElementById('bv-canvas-cover');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = 600, H = 900;
+      const t = BV_THEMES[data.theme] || BV_THEMES['classic-dark-gold'];
+
+      const grad = ctx.createLinearGradient(0, 0, 0, H);
+      grad.addColorStop(0, t.bgTop);
+      grad.addColorStop(1, t.bgBottom);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.save();
+      ctx.strokeStyle = t.accent;
+      ctx.globalAlpha = 0.2;
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(W / 2, 420, 175, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(W / 2, 420, 220, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(60, 420); ctx.lineTo(W - 60, 420); ctx.stroke();
+      ctx.restore();
+
+      ctx.strokeStyle = t.accent;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(32, 32, W - 64, H - 64);
+
+      ctx.fillStyle = t.accent;
+      ctx.fillRect(W / 2 - 90, 90, 180, 34);
+      ctx.fillStyle = t.bgTop;
+      ctx.font = 'bold 14px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(data.genre.toUpperCase(), W / 2, 112);
+
+      ctx.fillStyle = t.text;
+      ctx.font = 'bold 50px "Playfair Display", Georgia, serif';
+      wrapCanvasText(ctx, data.title, W / 2, 260, W - 120, 62, 4);
+
+      ctx.fillStyle = t.accent;
+      ctx.fillRect(W / 2 - 50, 560, 100, 4);
+
+      ctx.fillStyle = t.subText;
+      ctx.font = '600 16px Inter, sans-serif';
+      ctx.fillText('BY', W / 2, 625);
+      ctx.fillStyle = t.text;
+      ctx.font = 'bold 28px "Playfair Display", Georgia, serif';
+      ctx.fillText(data.author, W / 2, 668);
+
+      ctx.fillStyle = t.accent;
+      ctx.font = 'bold 13px Inter, sans-serif';
+      ctx.fillText('LITONE BOOKS • COLLECTOR EDITION', W / 2, 818);
+    }
+
+    function drawFirstPageCanvas(data) {
+      const canvas = document.getElementById('bv-canvas-first');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = 600, H = 900;
+      const t = BV_THEMES[data.theme] || BV_THEMES['classic-dark-gold'];
+
+      ctx.fillStyle = t.pageBg;
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = '#d4af37';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(36, 36, W - 72, H - 72);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = t.pageMuted;
+      ctx.font = 'bold 13px Inter, sans-serif';
+      ctx.fillText('CHAPTER ONE • OPENING PAGE', W / 2, 110);
+
+      ctx.fillStyle = t.pageText;
+      ctx.font = 'bold 38px "Playfair Display", Georgia, serif';
+      wrapCanvasText(ctx, data.title, W / 2, 180, W - 120, 48, 3);
+
+      ctx.fillStyle = t.pageMuted;
+      ctx.font = 'italic 18px "Playfair Display", Georgia, serif';
+      ctx.fillText(`by ${data.author}`, W / 2, 310);
+
+      ctx.fillStyle = '#d4a644';
+      ctx.fillRect(W / 2 - 45, 345, 90, 3);
+
+      const excerpt = data.excerpt || `In the quiet hours before dawn, "${data.title}" begins a remarkable ${data.genre.toLowerCase()} journey crafted with vivid storytelling and unforgettable characters.`;
+      const firstChar = excerpt.charAt(0).toUpperCase();
+      const restText = excerpt.slice(1);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#d4a644';
+      ctx.font = 'bold 78px "Playfair Display", Georgia, serif';
+      ctx.fillText(firstChar, 76, 462);
+
+      ctx.fillStyle = t.pageText;
+      ctx.font = '19px Georgia, serif';
+      wrapCanvasText(ctx, restText, 138, 434, W - 214, 30, 12);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = t.pageMuted;
+      ctx.font = '13px Inter, sans-serif';
+      ctx.fillText('— 1 —', W / 2, 822);
+    }
+
+    function drawLastPageCanvas(data) {
+      const canvas = document.getElementById('bv-canvas-last');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = 600, H = 900;
+      const t = BV_THEMES[data.theme] || BV_THEMES['classic-dark-gold'];
+
+      const grad = ctx.createLinearGradient(0, 0, 0, H);
+      grad.addColorStop(0, t.bgTop);
+      grad.addColorStop(1, t.bgBottom);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = t.accent;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(34, 34, W - 68, H - 68);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = t.accent;
+      ctx.font = 'bold 14px Inter, sans-serif';
+      ctx.fillText('ABOUT THIS BOOK', W / 2, 108);
+
+      ctx.fillStyle = t.text;
+      ctx.font = 'bold 30px "Playfair Display", Georgia, serif';
+      wrapCanvasText(ctx, data.title, W / 2, 165, W - 120, 38, 2);
+
+      ctx.fillStyle = t.subText;
+      ctx.font = '18px Georgia, serif';
+      const blurb = data.blurb || `"${data.title}" is an independent ${data.genre} edition by ${data.author}. Verified and curated for readers on LITONE Books.`;
+      wrapCanvasText(ctx, blurb, W / 2, 270, W - 130, 29, 8);
+
+      ctx.fillStyle = '#10b981';
+      ctx.fillRect(W / 2 - 95, 535, 190, 38);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 14px Inter, sans-serif';
+      ctx.fillText('✓ AI VERIFIED EDITION', W / 2, 559);
+
+      ctx.fillStyle = t.text;
+      ctx.font = 'bold 20px Inter, sans-serif';
+      ctx.fillText(data.author, W / 2, 625);
+      ctx.fillStyle = t.subText;
+      ctx.font = '13px Inter, sans-serif';
+      ctx.fillText('LITONE Books • Made by Krishlay, Ashutosh, Ayush, and Vidit.', W / 2, 654);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(74, 710, 210, 88);
+      ctx.fillStyle = '#151c26';
+      for (let i = 0; i < 28; i++) {
+        const bw = (i % 3 === 0) ? 4 : 2;
+        ctx.fillRect(92 + i * 6.5, 724, bw, 46);
+      }
+      ctx.font = '11px monospace';
+      ctx.fillText('978-81-97982-42-1', 179, 788);
+
+      ctx.fillStyle = t.accent;
+      ctx.fillRect(340, 720, 186, 68);
+      ctx.fillStyle = t.bgTop;
+      ctx.font = 'bold 13px Inter, sans-serif';
+      ctx.fillText('RETAIL PRICE', 433, 744);
+      ctx.font = 'bold 26px Inter, sans-serif';
+      ctx.fillText(`₹${data.price}`, 433, 774);
+    }
+
+    function syncBookVisionInputs() {
+      const bmTitle = document.getElementById('bm-title')?.value.trim();
+      const bmGenre = document.getElementById('bm-genre')?.value;
+      const bvTitle = document.getElementById('bv-title');
+      const bvAuthor = document.getElementById('bv-author');
+      const bvGenre = document.getElementById('bv-genre');
+      if (bvTitle && bmTitle && !bvTitle.value) bvTitle.value = bmTitle;
+      if (bvAuthor && !bvAuthor.value && currentUser && currentUser.name) bvAuthor.value = currentUser.name;
+      if (bvGenre && bmGenre) bvGenre.value = bmGenre;
+    }
+
+    function handleBookVisionGenerate(e) {
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
+      const title = (document.getElementById('bv-title')?.value || '').trim();
+      const author = (document.getElementById('bv-author')?.value || (currentUser ? currentUser.name : 'LITONE Author')).trim();
+      const genre = document.getElementById('bv-genre')?.value || 'Fiction';
+      const theme = document.getElementById('bv-theme')?.value || 'classic-dark-gold';
+      if (!title) {
+        showToast('Please enter a Book Title for BookVision AI.', 'error');
+        return;
+      }
+
+      const price = (lastGeneratedBook && lastGeneratedBook.suggestedPrice) ? lastGeneratedBook.suggestedPrice : 349;
+      const blurb = (lastGeneratedBook && lastGeneratedBook.blurb) ? lastGeneratedBook.blurb : '';
+      const excerpt = (lastGeneratedBook && lastGeneratedBook.chapters && lastGeneratedBook.chapters[0])
+        ? lastGeneratedBook.chapters[0].content
+        : '';
+
+      lastBookVisionData = { title, author, genre, theme, price, blurb, excerpt };
+      drawBookCoverCanvas(lastBookVisionData);
+      drawFirstPageCanvas(lastBookVisionData);
+      drawLastPageCanvas(lastBookVisionData);
+
+      const wrap = document.getElementById('bv-output-wrap');
+      if (wrap) {
+        wrap.classList.remove('hidden');
+        wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      showToast('Generated Cover, First Page & Last Page PNGs!');
+    }
+
+    function downloadBookVisionCanvas(kind) {
+      const idMap = { cover: 'bv-canvas-cover', first: 'bv-canvas-first', last: 'bv-canvas-last' };
+      const canvas = document.getElementById(idMap[kind]);
+      if (!canvas) return;
+      const slug = ((lastBookVisionData && lastBookVisionData.title) || 'litone-book').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const a = document.createElement('a');
+      a.download = `${slug}-${kind}.png`;
+      a.href = canvas.toDataURL('image/png');
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast(`Downloaded ${kind} PNG!`, 'info');
+    }
+
+    function downloadAllBookVisionImages() {
+      downloadBookVisionCanvas('cover');
+      setTimeout(() => downloadBookVisionCanvas('first'), 250);
+      setTimeout(() => downloadBookVisionCanvas('last'), 500);
+    }
+
+    function useBookVisionCoverInPublish() {
+      if (!lastBookVisionData) {
+        showToast('Generate your cover images first.', 'error');
+        return;
+      }
+      document.getElementById('pub-title').value = lastBookVisionData.title;
+      document.getElementById('pub-writer-name').value = lastBookVisionData.author;
+      document.getElementById('pub-genre').value = lastBookVisionData.genre;
+      document.getElementById('pub-price').value = lastBookVisionData.price;
+      navigateTo('publish');
+      showToast('Sent cover details to Publish tab!');
+    }
+
+    // ==================== CART & UPI CHECKOUT ====================
+    function updateCartBadge() {
+      const count = db.cart.reduce((s, item) => s + (item.qty || 1), 0);
+      const badge = document.getElementById('nav-cart-count');
+      if (badge) badge.textContent = String(count);
+    }
+
+    function addToCart(bookId) {
+      const book = db.books.find(b => b.id === bookId);
+      if (!book) return;
+      const existing = db.cart.find(i => i.id === bookId);
+      if (existing) existing.qty += 1;
+      else db.cart.push({ id: book.id, title: book.title, author: book.author, price: book.price, qty: 1 });
+      saveDatabase();
+      showToast(`Added "${book.title}" to cart.`);
+    }
+
+    function changeQty(bookId, delta) {
+      const item = db.cart.find(i => i.id === bookId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) db.cart = db.cart.filter(i => i.id !== bookId);
+      saveDatabase();
+      renderCart();
+    }
+
+    function removeFromCart(bookId) {
+      db.cart = db.cart.filter(i => i.id !== bookId);
+      saveDatabase();
+      renderCart();
+    }
+
+    function clearCart() {
+      db.cart = [];
+      saveDatabase();
+      renderCart();
+      showToast('Cart cleared.', 'info');
+    }
+
+    function renderCart() {
+      const list = document.getElementById('cart-items-list');
+      const subEl = document.getElementById('cart-subtotal');
+      const totEl = document.getElementById('cart-total');
+      if (!list) return;
+
+      if (db.cart.length === 0) {
+        list.innerHTML = '<div class="text-sm text-muted py-4 text-center">Your cart is empty. Browse Books to add titles.</div>';
+        subEl.textContent = '₹0';
+        totEl.textContent = '₹0';
+        return;
+      }
+
+      let subtotal = 0;
+      list.innerHTML = db.cart.map(item => {
+        const line = item.price * item.qty;
+        subtotal += line;
+        return `
+          <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-cream/60 border border-line">
+            <div class="min-w-0">
+              <div class="font-bold text-sm text-ink truncate">${escapeHtml(item.title)}</div>
+              <div class="text-xs text-muted">${escapeHtml(item.author)} • ₹${item.price} each</div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="changeQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white border border-line font-bold text-ink hover:bg-cream">−</button>
+                <span class="w-6 text-center text-sm font-bold">${item.qty}</span>
+                <button type="button" onclick="changeQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-white border border-line font-bold text-ink hover:bg-cream">+</button>
+              </div>
+              <div class="text-right min-w-[54px]">
+                <div class="font-extrabold text-sm text-ink">₹${line}</div>
+                <button type="button" onclick="removeFromCart('${item.id}')" class="text-[11px] font-bold text-rose-600 hover:underline">Remove</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      subEl.textContent = `₹${subtotal}`;
+      totEl.textContent = `₹${subtotal}`;
+    }
+
+    function renderQrCode() {
+      const img = document.getElementById('upi-qr-img');
+      const fallback = document.getElementById('upi-qr-fallback');
+      if (!img) return;
+      const savedQr = safeGetStorage('litone_custom_qr_dataurl');
+      if (savedQr) {
+        img.src = savedQr;
+      } else if (!img.getAttribute('src')) {
+        img.src = '2795.jpg';
+      }
+      img.classList.remove('hidden');
+      if (fallback) fallback.classList.add('hidden');
+    }
+
+    function handleQrImgError(imgEl) {
+      if (!imgEl) return;
+      const fallback = document.getElementById('upi-qr-fallback');
+      imgEl.classList.add('hidden');
+      if (fallback) fallback.classList.remove('hidden');
+    }
+
+    function handleCustomQrUpload(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const dataUrl = ev.target && ev.target.result;
+        if (!dataUrl) return;
+        const img = document.getElementById('upi-qr-img');
+        const fallback = document.getElementById('upi-qr-fallback');
+        if (img) {
+          img.src = dataUrl;
+          img.classList.remove('hidden');
+        }
+        if (fallback) fallback.classList.add('hidden');
+        safeSetStorage('litone_custom_qr_dataurl', dataUrl);
+        showToast('UPI QR image updated!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handlePlaceOrder(e) {
+      e.preventDefault();
+      if (db.cart.length === 0) {
+        showToast('Your cart is empty.', 'error');
+        return;
+      }
+      const name = document.getElementById('pay-name').value.trim();
+      const email = document.getElementById('pay-email').value.trim();
+      const utr = document.getElementById('pay-utr').value.trim();
+      if (!/^\d{12}$/.test(utr)) {
+        showToast('Please enter a valid 12-digit numeric UTR number.', 'error');
+        return;
+      }
+
+      const total = db.cart.reduce((s, item) => s + item.price * item.qty, 0);
+      db.orders.unshift({
+        id: 'ORD-' + (501 + db.orders.length),
+        buyer_name: name,
+        buyer_email: email,
+        items: db.cart.reduce((s, item) => s + item.qty, 0),
+        total,
+        utr,
+        status: 'Confirmed',
+        created_at: new Date().toISOString().split('T')[0]
+      });
+      db.cart = [];
+      saveDatabase();
+      document.getElementById('pay-utr').value = '';
+      renderCart();
+      showToast('Order placed! Saved in Data Tables > Orders.');
+    }
+
+    // ==================== DATA TABLES & UTILITIES ====================
+    function switchDbTab(tab) {
+      currentDbTab = tab;
+      ['users', 'books', 'orders', 'reviews'].forEach(t => {
+        const btn = document.getElementById('db-tab-' + t);
+        if (!btn) return;
+        btn.className = t === tab
+          ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy text-gold transition-colors'
+          : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-line text-ink transition-colors';
+      });
+      renderDbTable();
+    }
+
+    function renderDbTable() {
+      const title = document.getElementById('db-table-title');
+      const count = document.getElementById('db-table-count');
+      const container = document.getElementById('db-table-container');
+      if (!container) return;
+
+      const labelMap = { users: 'Users Table', books: 'Books Table', orders: 'Orders Table', reviews: 'Reviews Table' };
+      const rows = db[currentDbTab] || [];
+      if (title) title.textContent = labelMap[currentDbTab] || 'Table';
+      if (count) count.textContent = `${rows.length} ${rows.length === 1 ? 'row' : 'rows'}`;
+
+      if (rows.length === 0) {
+        container.innerHTML = '<div class="p-8 text-center text-sm text-muted">No rows recorded in this table yet.</div>';
+        return;
+      }
+
+      const cols = Object.keys(rows[0]).filter(k => k !== 'description');
+      const thead = cols.map(c => `<th class="px-5 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-muted bg-cream border-b border-line whitespace-nowrap">${escapeHtml(c)}</th>`).join('');
+      const tbody = rows.map(row => (
+        '<tr class="border-b border-line/60 hover:bg-cream/40">' +
+        cols.map(c => `<td class="px-5 py-3.5 text-xs sm:text-sm text-ink whitespace-nowrap">${escapeHtml(row[c])}</td>`).join('') +
+        '</tr>'
+      )).join('');
+
+      container.innerHTML = `<table class="w-full border-collapse"><thead><tr>${thead}</tr></thead><tbody>${tbody}</tbody></table>`;
+    }
+
+    function exportDatabaseJson() {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'litone-books-data.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Exported JSON database!', 'info');
+    }
+
+    function resetSampleData() {
+      db = getSeedDatabase();
+      if (currentUser && currentUser.email) {
+        const exists = db.users.some(u => u.email.toLowerCase() === currentUser.email.toLowerCase());
+        if (!exists) {
+          db.users.push({
+            id: 'USR-103',
+            name: currentUser.name,
+            email: currentUser.email,
+            role: currentUser.role,
+            joined_at: new Date().toISOString().split('T')[0]
+          });
+        }
+        saveCartForEmail(currentUser.email, []);
+      }
+      saveDatabase();
+      renderGenrePills();
+      renderBooks();
+      populateReviewSelects();
+      renderReviews();
+      populateReaderAiBooks();
+      renderCart();
+      renderDbTable();
+      showToast('Sample data reset successfully!', 'info');
+    }
+
+    // ==================== INITIALIZATION ====================
+    function bindLoginListeners() {
+      const form = document.getElementById('login-form');
+      if (form && !form.dataset.bound) {
+        form.addEventListener('submit', e => { e.preventDefault(); window.litoneHandleLogin(e); });
+        form.dataset.bound = 'true';
+      }
+      ['login-name', 'login-email'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && !el.dataset.bound) {
+          el.addEventListener('keydown', e => {
+            if (e.key === 'Enter') { e.preventDefault(); window.litoneHandleLogin(e); }
+          });
+          el.dataset.bound = 'true';
+        }
+      });
+    }
+
+    function initApp() {
+      bindLoginListeners();
+      selectLoginRole(selectedLoginRole);
+      if (currentUser && currentUser.email) {
+        db.cart = loadCartForEmail(currentUser.email);
+      }
+      updateCartBadge();
+      renderGenrePills();
+      renderBooks();
+      populateReviewSelects();
+      renderReviews();
+      populateReaderAiBooks();
+      renderQrCode();
+      updateAuthUI();
+      syncBookVisionInputs();
+      switchDbTab('users');
+      navigateTo('books');
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
